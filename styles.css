@@ -134,8 +134,8 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 }
 .column-heads {
   padding-block: .35rem;
-  background: var(--sage);
-  color: var(--pine);
+  border-block: 1px solid var(--rule);
+  color: var(--muted);
   font-size: .8rem;
   font-weight: 650;
 }
@@ -147,11 +147,13 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 }
 .identity { grid-column: 1; }
 .crop-heading {
-  padding: .35rem .8rem;
-  border-bottom: 1px solid var(--rule);
+  padding: .4rem .8rem .4rem .6rem;
+  border-inline-start: .2rem solid var(--ochre);
+  background: var(--sage);
   color: var(--pine);
   font-size: .875rem;
 }
+.variety + .crop-heading { margin-top: .65rem; }
 .identity :is(h3, h4) { font-size: 1.02rem; line-height: 1.25; }
 .lots { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; row-gap: .5rem; list-style: none; margin: 0; padding: 0; min-width: 0; }
 .lot {
@@ -261,7 +263,6 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 @media (max-width: 58rem) {
   .column-heads { display: none; }
   .varieties { border-top: 1px solid var(--rule); }
-  .crop-heading { padding-inline: 0; }
   .variety { grid-template-columns: 1fr; row-gap: .5rem; padding-inline: 0; }
   .lots { grid-column: 1; grid-template-columns: 1fr; }
   .lot { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: .5rem; }
