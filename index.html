@@ -10,50 +10,28 @@
 </head>
 <body id="top">
   <a class="skip" href="#assortment">К ассортименту</a>
-  <header class="site-header">
-    <div class="wrap masthead">
-      <a class="brand" href="#top">СибНИИСХиТ</a>
-      <nav aria-label="Разделы страницы">
-        <a href="#assortment">Ассортимент</a>
-        <a href="#generations">Репродукции</a>
-        <a href="#contact">Контакты</a>
-      </nav>
+  <header class="wrap catalog-header">
+    <div class="header-line">
+      <p class="eyebrow">СибНИИСХиТ · Томск</p>
+      <a href="#contact">Контакты для заявки</a>
     </div>
+    <h1 id="title">Семена и картофель</h1>
+    <p class="catalog-date">Цены и объёмы на <time datetime="2026-10-27">27 октября 2026 года</time>. Характеристики сортов по каталогу института 2012 года.</p>
   </header>
 
   <main>
-    <section class="hero wrap" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="eyebrow">Коммерческое предложение · Томск</p>
-        <h1 id="title">Семена<br>и картофель</h1>
-        <p class="hero-description">Сибирский научно-исследовательский институт сельского хозяйства и торфа</p>
-        <div class="actions">
-          <a class="button" href="#assortment">Смотреть цены <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#contact">Отправить заявку <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="hero-image" aria-hidden="true"></div>
-    </section>
-
-    <section id="assortment" class="catalog wrap" aria-labelledby="catalog-title">
-      <div class="section-intro">
-        <div>
-          <p class="eyebrow">Прайс от <time datetime="2026-10-27">27 октября 2026</time></p>
-          <h2 id="catalog-title">Ассортимент</h2>
-        </div>
-        <p>Актуальную цену, доступный объём и условия поставки уточняйте в <a href="#contact">отделе коммерциализации</a>.</p>
-      </div>
+    <section id="assortment" class="catalog wrap" aria-label="Ассортимент">
       <nav class="category-nav" aria-label="Группы продукции">
-        <a href="#winter">Озимые<span aria-hidden="true">↘</span></a>
-        <a href="#grain">Зерновые<span aria-hidden="true">↘</span></a>
-        <a href="#flax">Лён-долгунец<span aria-hidden="true">↘</span></a>
-        <a href="#grasses">Многолетние травы<span aria-hidden="true">↘</span></a>
-        <a href="#potatoes">Картофель<span aria-hidden="true">↘</span></a>
+        <a href="#winter">Озимые</a>
+        <a href="#grain">Зерновые</a>
+        <a href="#flax">Лён-долгунец</a>
+        <a href="#grasses">Многолетние травы</a>
+        <a href="#potatoes">Картофель</a>
       </nav>
 
       <section class="category" id="winter" aria-labelledby="winter-heading">
         <header class="category-header">
-          <h3 id="winter-heading">Озимые</h3>
+          <h2 id="winter-heading">Озимые</h2>
           <p>Озимую пшеницу сеют осенью. Весной растения возобновляют рост после перезимовки.</p>
         </header>
         <div class="column-heads" aria-hidden="true">
@@ -62,7 +40,7 @@
         <div class="varieties">
           <article class="variety">
             <div class="identity">
-              <h4>Краснообская озимая</h4>
+              <h3>Краснообская озимая</h3>
               <span class="culture">Пшеница озимая</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Краснообская озимая">
@@ -79,7 +57,7 @@
 
       <section class="category" id="grain" aria-labelledby="grain-heading">
         <header class="category-header">
-          <h3 id="grain-heading">Зерновые</h3>
+          <h2 id="grain-heading">Зерновые</h2>
           <p>Овёс выращивают на кормовое зерно и для переработки, яровую пшеницу высевают весной.</p>
         </header>
         <div class="column-heads" aria-hidden="true">
@@ -88,8 +66,9 @@
         <div class="varieties">
           <article class="variety">
             <div class="identity">
-              <h4>Нарымский 943</h4>
+              <h3>Нарымский 943</h3>
               <span class="culture">Овёс</span>
+              <p class="variety-description">Среднепоздний овёс с крупным белым зерном. Подходит для кормового зерна и для посева в смеси с зернобобовыми на зелёную массу.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Нарымский 943">
               <li class="lot">
@@ -105,15 +84,10 @@
                 <div class="price"><span class="field">Цена</span><strong>32 000</strong><span class="unit"> ₽/т</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Нарымский 943</span></summary>
-              <p>Среднепоздний овёс с крупным белым зерном. Подходит для кормового зерна и для посева в смеси с зернобобовыми на зелёную массу.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 89</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Ровесник</h4>
+              <h3>Ровесник</h3>
               <span class="culture">Овёс</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Ровесник">
@@ -127,8 +101,9 @@
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Тогурчанин</h4>
+              <h3>Тогурчанин</h3>
               <span class="culture">Овёс</span>
+              <p class="variety-description">Среднеспелый овёс с дружным созреванием. Зерно подходит для пищевой переработки.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Тогурчанин">
               <li class="lot">
@@ -138,15 +113,10 @@
                 <div class="price"><span class="field">Цена</span><strong>30 000</strong><span class="unit"> ₽/т</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Тогурчанин</span></summary>
-              <p>Среднеспелый овёс с дружным созреванием. Зерно подходит для пищевой переработки.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 85</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Ирень</h4>
+              <h3>Ирень</h3>
               <span class="culture">Пшеница яровая</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Ирень">
@@ -169,8 +139,14 @@
 
       <section class="category" id="flax" aria-labelledby="flax-heading">
         <header class="category-header">
-          <h3 id="flax-heading">Лён-долгунец</h3>
-          <p>Лён-долгунец выращивают ради длинного волокна для текстиля и нетканых материалов. В прайсе представлены оригинальные семена.</p>
+          <div>
+            <h2 id="flax-heading">Лён-долгунец</h2>
+            <p>Лён-долгунец выращивают ради длинного волокна для текстиля и нетканых материалов. В прайсе представлены оригинальные семена.</p>
+          </div>
+          <figure class="archive-photo">
+            <img src="catalog-flax.jpg" alt="Цветущий лён на опытной делянке" width="160" height="94" loading="lazy">
+            <figcaption>Лён, архивное фото</figcaption>
+          </figure>
         </header>
         <div class="column-heads" aria-hidden="true">
           <span>Сорт</span><span>Репродукция</span><span>Урожай</span><span>Объём</span><span>Цена</span>
@@ -178,7 +154,7 @@
         <div class="varieties">
           <article class="variety">
             <div class="identity">
-              <h4>Томич 2</h4>
+              <h3>Томич 2</h3>
               <span class="culture">Лён-долгунец</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Томич 2">
@@ -192,8 +168,9 @@
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>ТОСТ 4</h4>
+              <h3>ТОСТ 4</h3>
               <span class="culture">Лён-долгунец</span>
+              <p class="variety-description">Раннеспелый высокорослый лён с высоким содержанием волокна. Подходит для производства текстиля.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта ТОСТ 4">
               <li class="lot">
@@ -203,16 +180,12 @@
                 <div class="price"><span class="field">Цена</span><strong>450 000</strong><span class="unit"> ₽/т</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> ТОСТ 4</span></summary>
-              <p>Раннеспелый высокорослый лён с высоким содержанием волокна. Подходит для производства текстиля.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 73</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Памяти Крепкова</h4>
+              <h3>Памяти Крепкова</h3>
               <span class="culture">Лён-долгунец</span>
+              <p class="variety-description">Раннеспелый лён, устойчивый к полеганию. В каталоге указано 32–36% волокна в стеблях.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Памяти Крепкова">
               <li class="lot">
@@ -222,16 +195,12 @@
                 <div class="price"><span class="field">Цена</span><strong>450 000</strong><span class="unit"> ₽/т</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Памяти Крепкова</span></summary>
-              <p>Раннеспелый лён, устойчивый к полеганию. В каталоге указано 32–36% волокна в стеблях.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 74</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>ТОСТ 5</h4>
+              <h3>ТОСТ 5</h3>
               <span class="culture">Лён-долгунец</span>
+              <p class="variety-description">Среднеспелый лён с равномерным созреванием. Выход длинного волокна в каталоге — 23,2%.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта ТОСТ 5">
               <li class="lot">
@@ -241,16 +210,12 @@
                 <div class="price"><span class="field">Цена</span><strong>450 000</strong><span class="unit"> ₽/т</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> ТОСТ 5</span></summary>
-              <p>Среднеспелый лён с равномерным созреванием. Выход длинного волокна в каталоге — 23,2%.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 78</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>ТОСТ 3</h4>
+              <h3>ТОСТ 3</h3>
               <span class="culture">Лён-долгунец</span>
+              <p class="variety-description">Среднеспелый высокорослый лён для текстиля и нетканых материалов. Выход длинного волокна в каталоге — 17,5%.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта ТОСТ 3">
               <li class="lot">
@@ -260,16 +225,12 @@
                 <div class="price"><span class="field">Цена</span><strong>450 000</strong><span class="unit"> ₽/т</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> ТОСТ 3</span></summary>
-              <p>Среднеспелый высокорослый лён для текстиля и нетканых материалов. Выход длинного волокна в каталоге — 17,5%.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 77</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Томский 17</h4>
+              <h3>Томский 17</h3>
               <span class="culture">Лён-долгунец</span>
+              <p class="variety-description">Раннеспелый лён для текстиля и нетканых материалов. Выход длинного волокна в каталоге — 20,8%.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Томский 17">
               <li class="lot">
@@ -279,16 +240,12 @@
                 <div class="price"><span class="field">Цена</span><strong>450 000</strong><span class="unit"> ₽/т</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Томский 17</span></summary>
-              <p>Раннеспелый лён для текстиля и нетканых материалов. Выход длинного волокна в каталоге — 20,8%.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 75</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Томский 18</h4>
+              <h3>Томский 18</h3>
               <span class="culture">Лён-долгунец</span>
+              <p class="variety-description">Раннеспелый лён для текстиля и глубокой переработки волокна. В каталоге указано 32–36% волокна в стеблях.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Томский 18">
               <li class="lot">
@@ -298,15 +255,10 @@
                 <div class="price"><span class="field">Цена</span><strong>450 000</strong><span class="unit"> ₽/т</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Томский 18</span></summary>
-              <p>Раннеспелый лён для текстиля и глубокой переработки волокна. В каталоге указано 32–36% волокна в стеблях.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 76</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Томич 3</h4>
+              <h3>Томич 3</h3>
               <span class="culture">Лён-долгунец</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Томич 3">
@@ -323,7 +275,7 @@
 
       <section class="category" id="grasses" aria-labelledby="grasses-heading">
         <header class="category-header">
-          <h3 id="grasses-heading">Многолетние травы</h3>
+          <h2 id="grasses-heading">Многолетние травы</h2>
           <p>Кормовые травы для сенокосов, пастбищ и травосмесей. Фестулолиум сочетает признаки овсяницы и райграса.</p>
         </header>
         <div class="column-heads" aria-hidden="true">
@@ -332,8 +284,9 @@
         <div class="varieties">
           <article class="variety">
             <div class="identity">
-              <h4>Мечта</h4>
+              <h3>Мечта</h3>
               <span class="culture">Овсяница луговая</span>
+              <p class="variety-description">Среднеспелая зимостойкая овсяница. Хорошо отрастает после скашивания, подходит для пастбищ и сенокосов.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Мечта">
               <li class="lot">
@@ -343,15 +296,10 @@
                 <div class="price"><span class="field">Цена</span><strong>280</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Мечта</span></summary>
-              <p>Среднеспелая зимостойкая овсяница. Хорошо отрастает после скашивания, подходит для пастбищ и сенокосов.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 104</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Изумрудный</h4>
+              <h3>Изумрудный</h3>
               <span class="culture">Фестулолиум</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Изумрудный">
@@ -365,8 +313,9 @@
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Нарымская</h4>
+              <h3>Нарымская</h3>
               <span class="culture">Тимофеевка луговая</span>
+              <p class="variety-description">Позднеспелая зимостойкая тимофеевка. Быстро отрастает весной и после укоса, подходит для травосмесей с луговым клевером.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Нарымская">
               <li class="lot">
@@ -376,15 +325,10 @@
                 <div class="price"><span class="field">Цена</span><strong>300</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Нарымская</span></summary>
-              <p>Позднеспелая зимостойкая тимофеевка. Быстро отрастает весной и после укоса, подходит для травосмесей с луговым клевером.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 106</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Томский местный</h4>
+              <h3>Томский местный</h3>
               <span class="culture">Клевер красный луговой</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Томский местный">
@@ -398,7 +342,7 @@
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>СибНИИСХоз 189</h4>
+              <h3>СибНИИСХоз 189</h3>
               <span class="culture">Кострец безостый</span>
             </div>
             <ul class="lots" aria-label="Партии сорта СибНИИСХоз 189">
@@ -415,8 +359,14 @@
 
       <section class="category" id="potatoes" aria-labelledby="potatoes-heading">
         <header class="category-header">
-          <h3 id="potatoes-heading">Картофель</h3>
-          <p>Семенные клубни предназначены для посадки. Продовольственный и некондиционный картофель предлагаются отдельными позициями.</p>
+          <div>
+            <h2 id="potatoes-heading">Картофель</h2>
+            <p>Семенные клубни предназначены для посадки. Продовольственный и некондиционный картофель предлагаются отдельными позициями.</p>
+          </div>
+          <figure class="archive-photo">
+            <img src="catalog-potatoes.jpg" alt="Клубни картофеля целиком и в разрезе" width="160" height="94" loading="lazy">
+            <figcaption>Картофель, архивное фото</figcaption>
+          </figure>
         </header>
         <div class="column-heads" aria-hidden="true">
           <span>Сорт</span><span>Репродукция</span><span>Урожай</span><span>Объём</span><span>Цена</span>
@@ -424,8 +374,9 @@
         <div class="varieties">
           <article class="variety">
             <div class="identity">
-              <h4>Солнечный</h4>
+              <h3>Солнечный</h3>
               <span class="culture">Картофель семенной</span>
+              <p class="variety-description">Среднеспелый сорт универсального назначения. Клубни с жёлтой кожурой и мякотью хорошо хранятся и подходят для переработки.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Солнечный">
               <li class="lot">
@@ -435,16 +386,12 @@
                 <div class="price"><span class="field">Цена</span><strong>150</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Солнечный</span></summary>
-              <p>Среднеспелый сорт универсального назначения. Клубни с жёлтой кожурой и мякотью хорошо хранятся и подходят для переработки.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 117</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Памяти Рогачева</h4>
+              <h3>Памяти Рогачева</h3>
               <span class="culture">Картофель семенной</span>
+              <p class="variety-description">Среднеранний столовый сорт с выровненными клубнями и светло-жёлтой мякотью. Подходит для переработки на крахмал.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Памяти Рогачева">
               <li class="lot">
@@ -454,16 +401,12 @@
                 <div class="price"><span class="field">Цена</span><strong>150</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Памяти Рогачева</span></summary>
-              <p>Среднеранний столовый сорт с выровненными клубнями и светло-жёлтой мякотью. Подходит для переработки на крахмал.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 115</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Югана</h4>
+              <h3>Югана</h3>
               <span class="culture">Картофель семенной</span>
+              <p class="variety-description">Среднеспелый сорт универсального назначения. Клубни с белой кожурой и светло-жёлтой мякотью подходят для переработки на крахмал.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Югана">
               <li class="lot">
@@ -473,16 +416,12 @@
                 <div class="price"><span class="field">Цена</span><strong>150</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Югана</span></summary>
-              <p>Среднеспелый сорт универсального назначения. Клубни с белой кожурой и светло-жёлтой мякотью подходят для переработки на крахмал.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 119</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Юбиляр</h4>
+              <h3>Юбиляр</h3>
               <span class="culture">Картофель семенной</span>
+              <p class="variety-description">Ранний столовый сорт для летнего потребления. Клубни с красной кожурой и жёлтой мякотью.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Юбиляр">
               <li class="lot">
@@ -492,16 +431,12 @@
                 <div class="price"><span class="field">Цена</span><strong>150</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Юбиляр</span></summary>
-              <p>Ранний столовый сорт для летнего потребления. Клубни с красной кожурой и жёлтой мякотью.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 111</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Саровский</h4>
+              <h3>Саровский</h3>
               <span class="culture">Картофель семенной</span>
+              <p class="variety-description">Ранний столовый сорт. Жёлтая мякоть клубней сохраняет цвет при варке.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Саровский">
               <li class="lot">
@@ -511,16 +446,12 @@
                 <div class="price"><span class="field">Цена</span><strong>150</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Саровский</span></summary>
-              <p>Ранний столовый сорт. Жёлтая мякоть клубней сохраняет цвет при варке.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 120</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Накра</h4>
+              <h3>Накра</h3>
               <span class="culture">Картофель семенной</span>
+              <p class="variety-description">Среднеспелый высококрахмалистый сорт. Подходит для производства крахмала и хрустящего картофеля.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Накра">
               <li class="lot">
@@ -530,16 +461,12 @@
                 <div class="price"><span class="field">Цена</span><strong>150</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Накра</span></summary>
-              <p>Среднеспелый высококрахмалистый сорт. Подходит для производства крахмала и хрустящего картофеля.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 116</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Антонина</h4>
+              <h3>Антонина</h3>
               <span class="culture">Картофель семенной</span>
+              <p class="variety-description">Ранний столовый сорт с овальными клубнями. Подходит для раннего летнего потребления и глубокой заморозки.</p>
             </div>
             <ul class="lots" aria-label="Партии сорта Антонина">
               <li class="lot">
@@ -549,15 +476,10 @@
                 <div class="price"><span class="field">Цена</span><strong>150</strong><span class="unit"> ₽/кг</span></div>
               </li>
             </ul>
-            <details class="variety-details">
-              <summary>О сорте<span class="sr-only"> Антонина</span></summary>
-              <p>Ранний столовый сорт с овальными клубнями. Подходит для раннего летнего потребления и глубокой заморозки.</p>
-              <small>Каталог разработок СибНИИСХиТ, 2012, с. 110</small>
-            </details>
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Картофель продовольственный</h4>
+              <h3>Картофель продовольственный</h3>
               <span class="culture">Смесь сортов</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Картофель продовольственный">
@@ -571,7 +493,7 @@
           </article>
           <article class="variety">
             <div class="identity">
-              <h4>Картофель некондиционный</h4>
+              <h3>Картофель некондиционный</h3>
               <span class="culture">Смесь сортов</span>
             </div>
             <ul class="lots" aria-label="Партии сорта Картофель некондиционный">
@@ -585,8 +507,6 @@
           </article>
         </div>
       </section>
-
-      <p class="source"><a href="https://www.sibniit.tomsknet.ru/index.php?Itemid=296&amp;catid=171&amp;id=69&amp;option=com_content&amp;view=article">Прайс на сайте института ↗</a></p>
     </section>
 
     <section id="generations" class="glossary wrap" aria-labelledby="generations-title">
@@ -603,30 +523,17 @@
       </dl>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-layout">
-        <div>
-          <p class="eyebrow">Отдел коммерциализации</p>
-          <h2 id="contact-title">Отправить заявку</h2>
-          <p>Укажите культуру, сорт и нужный объём. Институт также принимает заявки на производство семян.</p>
-        </div>
-        <address>
-          <strong>Алла Александровна Шулейко</strong>
-          <span>Заведующая отделом коммерциализации</span>
-          <a href="tel:+73822528301">+7 (3822) 52‑83‑01</a>
-          <a href="tel:+79039517343">+7 (903) 951‑73‑43</a>
-          <a class="button" href="mailto:shuleikoalla@yandex.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%B8%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C">Написать на почту <span aria-hidden="true">↗</span></a>
-          <span>shuleikoalla@yandex.ru</span>
-        </address>
-      </div>
-    </section>
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <a class="brand" href="#top">СибНИИСХиТ</a>
-      <span>Томск, ул. Гагарина, 3</span>
-      <a href="https://www.sibniit.tomsknet.ru/">Сайт института ↗</a>
-    </div>
+  <footer id="contact" class="contact wrap">
+    <h2>Заявки и условия поставки</h2>
+    <p>Актуальные цены и доступный объём уточняйте в отделе коммерциализации. В заявке укажите культуру, сорт и объём.</p>
+    <address>
+      <strong>Алла Александровна Шулейко</strong>
+      <a href="tel:+73822528301">+7 (3822) 52‑83‑01</a>
+      <a href="tel:+79039517343">+7 (903) 951‑73‑43</a>
+      <a href="mailto:shuleikoalla@yandex.ru">shuleikoalla@yandex.ru</a>
+    </address>
+    <p>Институт также принимает заявки на производство семян. Томск, ул. Гагарина, 3.</p>
   </footer>
 </body>
 </html>
