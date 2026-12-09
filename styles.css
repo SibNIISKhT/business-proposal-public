@@ -22,6 +22,10 @@ a:hover { text-decoration-thickness: .12em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 [id] { scroll-margin-top: 1.25rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 .wrap { width: min(100% - 2 * var(--gutter), 78rem); margin-inline: auto; }
 .field {
   position: absolute;
@@ -35,7 +39,7 @@ a:hover { text-decoration-thickness: .12em; }
   position: fixed;
   top: 1rem;
   left: 1rem;
-  z-index: 1;
+  z-index: 3;
   padding: .6rem 1rem;
   background: var(--paper);
   transform: translateY(-200%);
@@ -73,28 +77,42 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 .catalog { padding-block: .75rem 1.5rem; }
 
 .category-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.15fr 1.5fr 1fr;
-  gap: 1px;
-  margin-top: 0;
-  border: 1px solid var(--rule);
-  background: var(--rule);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  gap: .4rem;
+  padding: .4rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pine) #f0d59f;
+  border: 1px solid var(--ochre);
+  border-radius: .7rem;
+  background: #f0d59f;
 }
 .category-nav a {
   display: flex;
-  justify-content: space-between;
-  gap: .65rem;
-  padding: .45rem .65rem;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .4rem .75rem;
+  border-radius: .4rem;
   background: var(--paper);
   color: var(--pine);
-  font-weight: 600;
+  font-weight: 700;
   font-size: .9rem;
   text-decoration: none;
+  white-space: nowrap;
 }
-.category-nav a:hover { background: var(--pine); color: var(--paper); }
+.category-nav a:hover { background: var(--sage); }
+.category-nav a[aria-current="location"] { background: var(--pine); color: var(--paper); }
+.category-nav a:focus-visible { outline-offset: -4px; }
 .category {
   --columns: minmax(12rem, 1fr) repeat(4, minmax(7rem, .36fr));
   margin-top: 1.4rem;
+  scroll-margin-top: 5.5rem;
 }
 .category-header {
   display: flex;
@@ -206,13 +224,11 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 
 @media (max-width: 43rem) {
   .glossary { grid-template-columns: 1fr; }
-  .category-nav { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 25rem) {
   .catalog-header { padding-top: .85rem; }
   .catalog { padding-top: .5rem; }
-  .category-nav { grid-template-columns: repeat(3, 1fr); }
-  .category-nav a { padding: .35rem .4rem; font-size: .8rem; }
+  .category-nav a { padding-inline: .65rem; }
   .category { margin-top: 1rem; }
   .lot { grid-template-columns: minmax(4rem, 1fr) minmax(4rem, 1fr) minmax(4.2rem, 1fr) auto; gap: .35rem; font-size: .84rem; }
   .field { font-size: .65rem; }
