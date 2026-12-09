@@ -87,7 +87,6 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--pine) #f0d59f;
-  border: 1px solid var(--ochre);
   border-radius: .7rem;
   background: #f0d59f;
 }
@@ -134,7 +133,6 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 }
 .column-heads {
   padding-block: .35rem;
-  border-block: 1px solid var(--rule);
   color: var(--muted);
   font-size: .8rem;
   font-weight: 650;
@@ -147,8 +145,7 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 }
 .identity { grid-column: 1; }
 .crop-heading {
-  padding: .4rem .8rem .4rem .6rem;
-  border-inline-start: .2rem solid var(--ochre);
+  padding: .4rem .8rem;
   background: var(--sage);
   color: var(--pine);
   font-size: .875rem;
@@ -163,7 +160,6 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
   align-items: baseline;
   font-variant-numeric: tabular-nums;
 }
-.lot + .lot { padding-top: .5rem; border-top: 1px solid var(--rule); }
 .generation-code {
   padding: 0 .35rem;
   min-height: 1.5rem;
@@ -194,11 +190,11 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 .unit { color: var(--muted); font-size: .84rem; }
 .variety-description { margin-top: .2rem; color: var(--muted); font-size: .875rem; }
 
-.glossary { border-top: 1px solid var(--ink); padding-block: 1rem; }
 .glossary {
   display: grid;
   grid-template-columns: minmax(10rem, .45fr) 1fr;
   gap: .75rem 2rem;
+  padding-block: 1rem;
 }
 .glossary p { margin-top: .4rem; color: var(--muted); font-size: .88rem; }
 .glossary dl { display: grid; gap: .4rem; font-size: .88rem; }
@@ -210,7 +206,6 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
   gap: 1rem 2rem;
   margin-block: .75rem 1.5rem;
   padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--rule);
   border-radius: .7rem;
   background: var(--sage);
 }
@@ -219,8 +214,6 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
   display: grid;
   justify-items: start;
   align-content: start;
-  padding-inline-start: 1.5rem;
-  border-inline-start: 1px solid var(--rule);
   font-style: normal;
 }
 .contact-role, .contact-email-address, .contact-location {
@@ -256,13 +249,10 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 }
 .contact-location {
   grid-column: 1 / -1;
-  padding-top: .75rem;
-  border-top: 1px solid var(--rule);
 }
 
 @media (max-width: 58rem) {
   .column-heads { display: none; }
-  .varieties { border-top: 1px solid var(--rule); }
   .variety { grid-template-columns: 1fr; row-gap: .5rem; padding-inline: 0; }
   .lots { grid-column: 1; grid-template-columns: 1fr; }
   .lot { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: .5rem; }
@@ -272,11 +262,6 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 @media (max-width: 43rem) {
   .glossary { grid-template-columns: 1fr; }
   .contact { grid-template-columns: minmax(0, 1fr); }
-  .contact address {
-    padding: .9rem 0 0;
-    border-inline-start: 0;
-    border-top: 1px solid var(--rule);
-  }
 }
 @media (max-width: 25rem) {
   .catalog-header { padding-top: .85rem; }
