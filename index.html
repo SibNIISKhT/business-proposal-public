@@ -6,7 +6,7 @@
   <meta name="description" content="Коммерческое предложение СибНИИСХиТ (Томск). Семена зерновых, льна-долгунца, многолетних трав и картофель. Цены, описания сортов и приём заявок.">
   <title>Каталог семян и картофеля — СибНИИСХиТ</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=surfaces">
+  <link rel="stylesheet" href="styles.css?v=photos">
 </head>
 <body id="top">
   <a class="skip" href="#assortment">К ассортименту</a>
@@ -59,8 +59,17 @@
 
       <section class="category" id="grain" aria-labelledby="grain-heading">
         <header class="category-header">
-          <h2 id="grain-heading">Зерновые</h2>
-          <p>Овёс выращивают на кормовое зерно и для переработки, яровую пшеницу высевают весной.</p>
+          <div>
+            <h2 id="grain-heading">Зерновые</h2>
+            <p>Овёс выращивают на кормовое зерно и для переработки, яровую пшеницу высевают весной.</p>
+          </div>
+          <figure class="archive-photo">
+            <a href="catalog-oats.jpg" class="photo-preview" aria-label="Увеличить архивное фото овса">
+              <img src="catalog-oats-preview.webp" alt="Посевы овса на опытном участке" width="224" height="140" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true">+</span>
+            </a>
+            <figcaption>Овёс, архивное фото</figcaption>
+          </figure>
         </header>
         <div class="column-heads" aria-hidden="true">
           <span>Сорт</span><span>Репродукция</span><span>Урожай</span><span>Объём</span><span>Цена</span>
@@ -144,7 +153,10 @@
             <p>Лён-долгунец выращивают ради длинного волокна для текстиля и нетканых материалов. В прайсе представлены оригинальные семена.</p>
           </div>
           <figure class="archive-photo">
-            <img src="catalog-flax.jpg" alt="Цветущий лён на опытной делянке" width="160" height="94" loading="lazy">
+            <a href="catalog-flax.jpg" class="photo-preview" aria-label="Увеличить архивное фото льна">
+              <img src="catalog-flax-preview.webp" alt="Цветущий лён на опытной делянке" width="224" height="140" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true">+</span>
+            </a>
             <figcaption>Лён, архивное фото</figcaption>
           </figure>
         </header>
@@ -356,7 +368,10 @@
             <p>Семенные клубни предназначены для посадки. Продовольственный и некондиционный картофель предлагаются отдельными позициями.</p>
           </div>
           <figure class="archive-photo">
-            <img src="catalog-potatoes.jpg" alt="Клубни картофеля целиком и в разрезе" width="160" height="94" loading="lazy">
+            <a href="catalog-potatoes.jpg" class="photo-preview" aria-label="Увеличить архивное фото картофеля">
+              <img src="catalog-potatoes.jpg" alt="Клубни картофеля целиком и в разрезе" width="112" height="70" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true">+</span>
+            </a>
             <figcaption>Картофель, архивное фото</figcaption>
           </figure>
         </header>
@@ -495,20 +510,6 @@
       </section>
     </section>
 
-    <section id="generations" class="glossary wrap" aria-labelledby="generations-title">
-      <div>
-        <h2 id="generations-title">Репродукции</h2>
-        <p>Репродукция показывает, на каком этапе размножения сорта получена партия.</p>
-      </div>
-      <dl>
-        <div><dt>ПР‑1, ПР‑2, ПР‑3</dt><dd>Питомник размножения первого, второго или третьего года. Год урожая указан отдельно.</dd></div>
-        <div><dt>С/Э</dt><dd>Суперэлита. Ступень размножения перед элитой.</dd></div>
-        <div><dt>Э</dt><dd>Элита. При дальнейшем размножении из неё получают первую репродукцию.</dd></div>
-        <div><dt>РС‑4</dt><dd>Репродукционные семена четвёртой репродукции.</dd></div>
-        <div><dt>—</dt><dd>Для этой позиции репродукция в прайсе не указана.</dd></div>
-      </dl>
-    </section>
-
   </main>
   <footer id="contact" class="contact wrap">
     <div class="contact-intro">
@@ -526,10 +527,21 @@
         <a href="tel:+79039517343">+7 (903) 951‑73‑43</a>
       </div>
     </address>
-    <p class="contact-location">Томск, ул. Гагарина, 3.</p>
+    <div class="contact-location">
+      <p>Сибирский научно-исследовательский институт сельского хозяйства и торфа</p>
+      <p>Томск, ул. Гагарина, 3</p>
+    </div>
   </footer>
+  <dialog class="photo-viewer" aria-labelledby="photo-viewer-title">
+    <div class="photo-viewer-bar">
+      <p id="photo-viewer-title"></p>
+      <button type="button" class="photo-viewer-close" aria-label="Закрыть фото" autofocus>×</button>
+    </div>
+    <img class="photo-viewer-image" alt="">
+  </dialog>
   <div id="generation-tip" class="generation-tip" role="tooltip" hidden></div>
   <script src="generations.js" defer></script>
   <script src="catalog-navigation.js" defer></script>
+  <script src="photos.js" defer></script>
 </body>
 </html>
