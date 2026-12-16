@@ -7,12 +7,23 @@ const definitions = {
   "РС-4": "Репродукционные семена четвёртой репродукции.",
 };
 
+// Короткие названия для скринридера: «С/Э» иначе читается как «эс слэш э».
+const names = {
+  "ПР-1": "питомник размножения первого года",
+  "ПР-2": "питомник размножения второго года",
+  "ПР-3": "питомник размножения третьего года",
+  "С/Э": "суперэлита",
+  "Э": "элита",
+  "РС-4": "четвёртая репродукция",
+};
+
 const tip = document.querySelector("#generation-tip");
 let activeButton = null;
 let pinned = false;
 
 function hideTip() {
   activeButton?.removeAttribute("aria-describedby");
+  activeButton?.setAttribute("aria-expanded", "false");
   activeButton = null;
   pinned = false;
   tip.hidden = true;
@@ -42,13 +53,18 @@ function showTip(button) {
 
   hideTip();
   activeButton = button;
-  tip.textContent = definitions[button.textContent.trim()];
+  // Сначала показываем живой регион, потом пишем текст, чтобы скринридер его прочитал.
   tip.hidden = false;
+  tip.textContent = definitions[button.textContent.trim()];
   button.setAttribute("aria-describedby", tip.id);
+  button.setAttribute("aria-expanded", "true");
   positionTip();
 }
 
 for (const button of document.querySelectorAll(".generation-code")) {
+  const code = button.textContent.trim();
+  button.setAttribute("aria-label", `Репродукция ${code}: ${names[code] ?? code}`);
+  button.setAttribute("aria-expanded", "false");
   button.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse" && !pinned) showTip(button);
   });
