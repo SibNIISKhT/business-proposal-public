@@ -232,7 +232,7 @@ p { text-wrap: pretty; }
 }
 .variety-photo { grid-column: 1; grid-row: 1 / span 3; }
 .variety-head { grid-column: 2; grid-row: 1; min-width: 0; }
-.variety-price { grid-column: 3; grid-row: 1; }
+.variety-buy { grid-column: 3; grid-row: 1; justify-self: end; text-align: right; }
 .variety-description { grid-column: 2 / -1; }
 .offers { grid-column: 2 / -1; }
 .facts { grid-column: 1 / -1; }
@@ -292,7 +292,6 @@ button.variety-photo:hover img { opacity: .9; }
 }
 .variety-registry { margin-top: var(--space-1); color: var(--muted); font-size: .8125rem; line-height: 1.4; }
 .variety-price {
-  justify-self: end;
   color: var(--muted);
   font-size: .875rem;
   line-height: 1.15;
@@ -300,6 +299,22 @@ button.variety-photo:hover img { opacity: .9; }
   font-variant-numeric: tabular-nums;
 }
 .variety-price strong { color: var(--pine); font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+/* Наличие — плашка сразу под ценой: «сколько стоит» читается первым и крупно,
+   «сколько есть» — мелкой подписью к нему. */
+.variety-stock, .offer-volume {
+  justify-self: end;
+  width: fit-content;
+  margin: var(--space-1) 0 0 auto;
+  padding: .125rem .5rem;
+  border-radius: var(--r-sm);
+  background: var(--sage);
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.variety-stock b, .offer-volume b { color: var(--ink); font-weight: 600; }
 .variety-description { max-width: 65ch; margin-top: var(--space-2); color: var(--muted); font-size: .9375rem; }
 
 /* Партии: строки без подписей полей — значения говорят сами за себя */
@@ -312,8 +327,8 @@ button.variety-photo:hover img { opacity: .9; }
 }
 .offer {
   display: grid;
-  grid-template-columns: 3.75rem 9.5rem minmax(0, 1fr) auto;
-  grid-template-areas: "code harvest volume price";
+  grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+  grid-template-areas: "code harvest price" "code harvest volume";
   align-items: center;
   column-gap: var(--space-4);
   padding-block: var(--space-2);
@@ -326,10 +341,9 @@ button.variety-photo:hover img { opacity: .9; }
 .offer .generation-code { grid-area: code; }
 .offer-harvest { grid-area: harvest; }
 .offer-volume { grid-area: volume; }
-.offer-volume b { color: var(--ink); font-weight: 600; }
-.offer-price { grid-area: price; justify-self: end; white-space: nowrap; }
-.offer-price b { color: var(--ink); font-size: 1rem; font-weight: 700; }
-.offer-kind { grid-column: 1 / span 2; grid-row: 1; color: var(--ink); font-weight: 600; }
+.offer-price { grid-area: price; justify-self: end; font-size: .875rem; line-height: 1.15; white-space: nowrap; }
+.offer-price b { color: var(--pine); font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
+.offer-kind { grid-column: 1 / span 2; grid-row: 1 / span 2; color: var(--ink); font-weight: 600; }
 
 .generation-code {
   position: relative;
@@ -691,16 +705,16 @@ button.variety-photo:hover img { opacity: .9; }
   .category-nav + .category { margin-top: var(--space-8); }
   .variety { --photo: 6rem; grid-template-columns: var(--photo) minmax(0, 1fr); column-gap: var(--space-3); }
   .variety-photo { grid-row: 1 / span 2; }
-  .variety-price { grid-column: 2; grid-row: 2; justify-self: start; margin-top: var(--space-2); }
+  .variety-buy { grid-column: 2; grid-row: 2; justify-self: start; text-align: left; margin-top: var(--space-2); }
+  .variety-buy .variety-stock { margin-left: 0; }
   .variety-description, .offers { grid-column: 1 / -1; }
   .variety-name { font-size: 1.3rem; }
   .variety-price strong { font-size: 1.25rem; }
   .offer {
     grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-    grid-template-areas: "code harvest price" "code volume price";
+    grid-template-areas: "code harvest price" "volume volume volume";
     column-gap: var(--space-3);
   }
-  .offer:has(.offer-kind) .offer-volume { grid-column: 1 / span 2; }
   .contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .contact address, .contact-location { grid-row: auto; grid-column: auto; }
 }
