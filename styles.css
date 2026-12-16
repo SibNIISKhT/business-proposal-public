@@ -502,7 +502,7 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 .deal-actor-seller { color: var(--paper); }
 .deal-actor-both { color: var(--ink); }
 
-/* Роли: «Вы» — тёплый песок, «Вместе» — шалфей, «Институт» — хвоя */
+/* Роли: «Вы» — тёплый песок, «Вы + институт» — шалфей, «Институт» — хвоя */
 .deal-actor-buyer { --role: var(--role-buyer); }
 .deal-actor-both { --role: var(--role-both); }
 .deal-actor-seller { --role: var(--pine); }
