@@ -1,28 +1,31 @@
 :root {
   color-scheme: light;
-  --paper: #fbf9f2;
-  --ink: #202b25;
-  --pine: #214d3b;
-  --sage: #e5eddf;
-  --ochre: #bd8736;
-  --muted: #4c5c51;
-  --rule: #ccd8cc;
-  --sand: #f0d59f;
-  --sand-soft: #f6e7c8;
-  --rust: #8a4b12;
+  /* Палитра «Хвоя + графит»: белый фон, нейтральные серые поверхности,
+     хвойный зелёный — единственный цветовой акцент, золото — тонкие акценты */
+  --paper: #ffffff;
+  --ink: #1c2127;
+  --pine: #1f4d3a;
+  --sage: #f3f4f6;
+  --ochre: #b8862f;
+  --muted: #5b6470;
+  --rule: #e1e4e8;
+  --sand: #ecd9ae;
+  --sand-soft: #faf3e3;
+  --rust: #a33a1f;
+  --on-dark-muted: color-mix(in srgb, var(--paper) 75%, var(--pine));
   --role-buyer: var(--sand);
-  --role-both: #8fae98;
+  --role-both: #cfd4da;
   --marker: #ffe45c;
   --marker-soft: #fff6c4;
   --marker-line: #e8cf55;
-  --card: #fffdf8;
-  --card-line: color-mix(in srgb, var(--rule) 70%, transparent);
-  --tile: color-mix(in srgb, var(--sage) 45%, var(--card));
+  --card: #ffffff;
+  --card-line: var(--rule);
+  --tile: #f7f8f9;
   /* Контурные иконки культур: заглушки фото и меню групп */
-  --icon-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22V6'/><path d='M12 6c-1.6-1-1.6-3 0-4 1.6 1 1.6 3 0 4z'/><path d='M12 10c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 10c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/><path d='M12 14c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 14c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/><path d='M12 18c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 18c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/></svg>");
-  --icon-flax: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='9' r='1.6'/><path d='M12 7.4C10.6 5 11 2.6 12 2c1 .6 1.4 3 0 5.4zM13.5 8.4c1.9-2 4.3-2.4 5.1-1.6-.2 1.1-2.4 2.6-5.1 1.6zM13.2 10.4c2.6.6 3.8 2.6 3.4 3.6-1.1.2-3.1-1.2-3.4-3.6zM10.8 10.4c-.3 2.4-2.3 3.8-3.4 3.6-.4-1 .8-3 3.4-3.6zM10.5 8.4C7.8 9.4 5.6 7.9 5.4 6.8c.8-.8 3.2-.4 5.1 1.6z'/><path d='M12 10.6V22M12 17c1.5-1.6 3-2 4.5-1.8'/></svg>");
-  --icon-grass: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22c0-6 .5-12 0-18M12 22c-1-5-3.5-9-7-12M12 22c1-4 3.5-8 7.5-10.5M12 22c-2-3-4.5-5-8-6M12 22c2-3 4.6-4.4 8-5'/></svg>");
-  --icon-potato: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5.2 8.6C7.4 4.8 14 4 17.8 6.6c3.6 2.4 3.6 7.6.6 10.4-3.4 3.2-9.8 3.4-13 .4-2.4-2.2-2.2-6.4-.2-8.8z'/><path d='M9 9.4h.01M14.6 8.6h.01M16.4 13.2h.01M10.6 14.6h.01'/></svg>");
+  --icon-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4d3a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22V6'/><path d='M12 6c-1.6-1-1.6-3 0-4 1.6 1 1.6 3 0 4z'/><path d='M12 10c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 10c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/><path d='M12 14c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 14c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/><path d='M12 18c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 18c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/></svg>");
+  --icon-flax: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4d3a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='9' r='1.6'/><path d='M12 7.4C10.6 5 11 2.6 12 2c1 .6 1.4 3 0 5.4zM13.5 8.4c1.9-2 4.3-2.4 5.1-1.6-.2 1.1-2.4 2.6-5.1 1.6zM13.2 10.4c2.6.6 3.8 2.6 3.4 3.6-1.1.2-3.1-1.2-3.4-3.6zM10.8 10.4c-.3 2.4-2.3 3.8-3.4 3.6-.4-1 .8-3 3.4-3.6zM10.5 8.4C7.8 9.4 5.6 7.9 5.4 6.8c.8-.8 3.2-.4 5.1 1.6z'/><path d='M12 10.6V22M12 17c1.5-1.6 3-2 4.5-1.8'/></svg>");
+  --icon-grass: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4d3a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22c0-6 .5-12 0-18M12 22c-1-5-3.5-9-7-12M12 22c1-4 3.5-8 7.5-10.5M12 22c-2-3-4.5-5-8-6M12 22c2-3 4.6-4.4 8-5'/></svg>");
+  --icon-potato: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4d3a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5.2 8.6C7.4 4.8 14 4 17.8 6.6c3.6 2.4 3.6 7.6.6 10.4-3.4 3.2-9.8 3.4-13 .4-2.4-2.2-2.2-6.4-.2-8.8z'/><path d='M9 9.4h.01M14.6 8.6h.01M16.4 13.2h.01M10.6 14.6h.01'/></svg>");
   --display: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Tahoma, sans-serif;
   --space-1: .25rem;
@@ -97,7 +100,7 @@ p { text-wrap: pretty; }
   text-transform: uppercase;
   letter-spacing: .09em;
 }
-.catalog-date { max-width: 52rem; color: var(--sage); font-size: .875rem; }
+.catalog-date { max-width: 52rem; color: var(--on-dark-muted); font-size: .875rem; }
 .header-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 .header-links a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.75rem; }
 
@@ -264,7 +267,7 @@ p { text-wrap: pretty; }
 .variety-photo-label { font-size: .75rem; line-height: 1; }
 button.variety-photo { cursor: zoom-in; transition: background-color .15s; }
 button.variety-photo[aria-busy="true"] { cursor: progress; }
-button.variety-photo:hover { background: color-mix(in srgb, var(--sage) 80%, var(--pine)); }
+button.variety-photo:hover { background: color-mix(in srgb, var(--sage) 85%, var(--ink)); }
 button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
 .variety-photo.has-photo::before { display: none; }
 .variety-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -575,7 +578,7 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
   font-style: normal;
 }
 .contact address strong { font-size: 1.0625rem; }
-.contact-role, .contact-location { color: var(--sage); font-size: .875rem; }
+.contact-role, .contact-location { color: var(--on-dark-muted); font-size: .875rem; }
 .contact-email {
   display: inline-flex;
   align-items: center;
@@ -591,7 +594,7 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 .contact-email:hover { background: var(--sand-soft); }
 .contact :focus-visible { outline-color: var(--sand); }
 .contact-list { display: grid; gap: 0; margin: var(--space-2) 0 0; }
-.contact-list dt { margin-top: var(--space-3); color: var(--sage); font-size: .75rem; }
+.contact-list dt { margin-top: var(--space-3); color: var(--on-dark-muted); font-size: .75rem; }
 .contact-list dd { margin: 0; overflow-wrap: anywhere; }
 .contact-list a {
   display: inline-flex;
