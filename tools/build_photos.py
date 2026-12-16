@@ -117,9 +117,11 @@ def main() -> int:
     expected: set[Path] = set()
     built = 0
 
-    folders = sorted(p for p in src_root.iterdir() if p.is_dir()) if src_root.exists() else []
-    if not src_root.exists():
+    if src_root.exists():
+        folders = sorted(p for p in src_root.iterdir() if p.is_dir())
+    else:
         print(f"Папки с оригиналами нет: {src_root}. Манифест будет пустым.")
+        folders = []
 
     for folder in folders:
         if not SLUG.match(folder.name):
