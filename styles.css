@@ -15,6 +15,14 @@
   --marker: #ffe45c;
   --marker-soft: #fff6c4;
   --marker-line: #e8cf55;
+  --card: #fffdf8;
+  --card-line: color-mix(in srgb, var(--rule) 70%, transparent);
+  --tile: color-mix(in srgb, var(--sage) 45%, var(--card));
+  /* Контурные иконки культур: заглушки фото и меню групп */
+  --icon-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22V6'/><path d='M12 6c-1.6-1-1.6-3 0-4 1.6 1 1.6 3 0 4z'/><path d='M12 10c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 10c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/><path d='M12 14c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 14c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/><path d='M12 18c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 18c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/></svg>");
+  --icon-flax: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='9' r='1.6'/><path d='M12 7.4C10.6 5 11 2.6 12 2c1 .6 1.4 3 0 5.4zM13.5 8.4c1.9-2 4.3-2.4 5.1-1.6-.2 1.1-2.4 2.6-5.1 1.6zM13.2 10.4c2.6.6 3.8 2.6 3.4 3.6-1.1.2-3.1-1.2-3.4-3.6zM10.8 10.4c-.3 2.4-2.3 3.8-3.4 3.6-.4-1 .8-3 3.4-3.6zM10.5 8.4C7.8 9.4 5.6 7.9 5.4 6.8c.8-.8 3.2-.4 5.1 1.6z'/><path d='M12 10.6V22M12 17c1.5-1.6 3-2 4.5-1.8'/></svg>");
+  --icon-grass: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22c0-6 .5-12 0-18M12 22c-1-5-3.5-9-7-12M12 22c1-4 3.5-8 7.5-10.5M12 22c-2-3-4.5-5-8-6M12 22c2-3 4.6-4.4 8-5'/></svg>");
+  --icon-potato: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5.2 8.6C7.4 4.8 14 4 17.8 6.6c3.6 2.4 3.6 7.6.6 10.4-3.4 3.2-9.8 3.4-13 .4-2.4-2.2-2.2-6.4-.2-8.8z'/><path d='M9 9.4h.01M14.6 8.6h.01M16.4 13.2h.01M10.6 14.6h.01'/></svg>");
   --display: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Tahoma, sans-serif;
   --space-1: .25rem;
@@ -144,6 +152,20 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
   text-decoration: none;
   white-space: nowrap;
 }
+.category-nav a::before {
+  content: "";
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-inline-end: .4rem;
+  background: currentColor;
+  -webkit-mask: var(--nav-icon) center / contain no-repeat;
+  mask: var(--nav-icon) center / contain no-repeat;
+}
+.category-nav a:is([href="#winter"], [href="#grain"]) { --nav-icon: var(--icon-grain); }
+.category-nav a[href="#flax"] { --nav-icon: var(--icon-flax); }
+.category-nav a[href="#grasses"] { --nav-icon: var(--icon-grass); }
+.category-nav a[href="#potatoes"] { --nav-icon: var(--icon-potato); }
 .category-nav a:hover { background: var(--sage); }
 .category-nav a[aria-current="location"] { background: var(--pine); color: var(--paper); }
 .category-nav a:focus-visible { outline-offset: -4px; }
@@ -279,16 +301,22 @@ button.variety-photo:hover img { opacity: .88; }
   padding-inline: var(--space-4);
 }
 .column-heads {
+  padding-inline: calc(var(--space-4) + 1px);
   padding-block: var(--space-2);
   color: var(--muted);
   font-size: .8rem;
   font-weight: 650;
 }
 .column-heads span:last-child, .price { text-align: right; }
+/* Bento: каждый сорт — отдельная карточка, внутри неё плитки характеристик */
+.varieties { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
 .variety {
   align-items: start;
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--rule);
+  row-gap: var(--space-3);
+  padding-block: var(--space-4);
+  border: 1px solid var(--card-line);
+  border-radius: .9rem;
+  background: var(--card);
 }
 .identity { grid-column: 1; display: flow-root; }
 
@@ -309,15 +337,15 @@ button.variety-photo:hover img { opacity: .88; }
   text-align: center;
 }
 .variety-photo span { padding: 1.55rem .2rem 0; }
-:is(#winter, #grain) { --crop-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22V6'/><path d='M12 6c-1.6-1-1.6-3 0-4 1.6 1 1.6 3 0 4z'/><path d='M12 10c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 10c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/><path d='M12 14c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 14c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/><path d='M12 18c-2.4.2-3.8-1.2-4-3.4 2.4-.2 3.8 1.2 4 3.4zM12 18c2.4.2 3.8-1.2 4-3.4-2.4-.2-3.8 1.2-4 3.4z'/></svg>"); }
-#flax { --crop-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='9' r='1.6'/><path d='M12 7.4C10.6 5 11 2.6 12 2c1 .6 1.4 3 0 5.4zM13.5 8.4c1.9-2 4.3-2.4 5.1-1.6-.2 1.1-2.4 2.6-5.1 1.6zM13.2 10.4c2.6.6 3.8 2.6 3.4 3.6-1.1.2-3.1-1.2-3.4-3.6zM10.8 10.4c-.3 2.4-2.3 3.8-3.4 3.6-.4-1 .8-3 3.4-3.6zM10.5 8.4C7.8 9.4 5.6 7.9 5.4 6.8c.8-.8 3.2-.4 5.1 1.6z'/><path d='M12 10.6V22M12 17c1.5-1.6 3-2 4.5-1.8'/></svg>"); }
-#grasses { --crop-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22c0-6 .5-12 0-18M12 22c-1-5-3.5-9-7-12M12 22c1-4 3.5-8 7.5-10.5M12 22c-2-3-4.5-5-8-6M12 22c2-3 4.6-4.4 8-5'/></svg>"); }
-#potatoes { --crop-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d3b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5.2 8.6C7.4 4.8 14 4 17.8 6.6c3.6 2.4 3.6 7.6.6 10.4-3.4 3.2-9.8 3.4-13 .4-2.4-2.2-2.2-6.4-.2-8.8z'/><path d='M9 9.4h.01M14.6 8.6h.01M16.4 13.2h.01M10.6 14.6h.01'/></svg>"); }
+:is(#winter, #grain) { --crop-icon: var(--icon-grain); }
+#flax { --crop-icon: var(--icon-flax); }
+#grasses { --crop-icon: var(--icon-grass); }
+#potatoes { --crop-icon: var(--icon-potato); }
 .crop-heading {
-  padding: var(--space-2) var(--space-4);
-  background: var(--sage);
+  padding-inline: calc(var(--space-4) + 1px);
   color: var(--pine);
   font-size: .875rem;
+  letter-spacing: .02em;
 }
 .variety + .crop-heading { margin-top: var(--space-4); }
 .identity :is(h3, h4) { font-size: 1.02rem; line-height: 1.25; }
@@ -358,38 +386,34 @@ button.variety-photo:hover img { opacity: .88; }
 .price strong { font-size: 1.07rem; }
 .unit { color: var(--muted); font-size: .84rem; }
 .variety-description { margin-top: var(--space-1); color: var(--muted); font-size: .875rem; }
-/* Характеристики сорта: полоса на всю ширину карточки — цифры слева, особенности и Госреестр справа */
-.variety-details {
+/* Характеристики: одинаковые плитки «подпись → значение»; ✓ — сильная сторона, ! — внимание */
+.facts {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: subgrid;
-  align-items: start;
-  margin-top: var(--space-1);
-  padding: var(--space-3) 0;
-  border-radius: .45rem;
-  background: color-mix(in srgb, var(--sage) 45%, var(--paper));
-}
-.variety-details .specs { grid-column: 1; padding-inline-start: var(--space-3); }
-.variety-notes { grid-column: 2 / -1; min-width: 0; padding-inline-end: var(--space-3); }
-.specs {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
-  gap: .6rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-2);
   margin: 0;
 }
-.specs > div { min-width: 0; }
-.specs dt { color: var(--muted); font-size: .72rem; line-height: 1.25; }
-.specs dd {
-  margin: .15rem 0 0;
+.fact {
+  min-width: 0;
+  padding: .5rem .7rem .55rem;
+  border-radius: .55rem;
+  background: var(--tile);
+}
+.fact-wide { grid-column: span 2; }
+.fact dt { color: var(--muted); font-size: .72rem; line-height: 1.25; }
+.fact dd {
+  position: relative;
+  margin: .2rem 0 0;
   color: var(--ink);
-  font-size: .95rem;
+  font-size: .9rem;
   font-weight: 650;
-  line-height: 1.25;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
-.specs dd small { display: block; margin-top: .1rem; color: var(--muted); font-size: .72rem; font-weight: 400; }
-.spec-score dd small { display: inline; }
-.spec-score dd::after {
+.fact dd small { display: block; margin-top: .1rem; color: var(--muted); font-size: .72rem; font-weight: 400; }
+.fact-score dd small { display: inline; }
+.fact-score dd::after {
   content: "";
   display: block;
   max-width: 8rem;
@@ -398,30 +422,23 @@ button.variety-photo:hover img { opacity: .88; }
   border-radius: 1rem;
   background: linear-gradient(90deg, var(--pine) calc(var(--score) * 100%), var(--rule) 0);
 }
-.registry { color: var(--muted); font-size: .78rem; line-height: 1.4; }
-.registry b { color: var(--ink); font-weight: 650; }
-.registry.is-outside .registry-regions { color: var(--rust); }
-.identity .registry { margin-top: .2rem; }
-.traits + .registry { margin-top: var(--space-2); }
-.traits { list-style: none; margin: 0; padding: 0; font-size: .85rem; line-height: 1.4; }
-.traits li { position: relative; padding-inline-start: 1.3rem; }
-.traits li + li { margin-top: .2rem; }
-.traits li::before {
+:is(.fact-good, .fact-warn) dd { padding-inline-start: 1.25rem; }
+:is(.fact-good, .fact-warn) dd::before {
   position: absolute;
   inset-inline-start: 0;
-  top: .12rem;
+  top: .17rem;
   display: grid;
   place-items: center;
   width: .9rem;
   height: .9rem;
   border-radius: 50%;
-  font-size: .62rem;
+  font-size: .6rem;
   font-weight: 800;
   line-height: 1;
 }
-.trait-plus::before { content: "✓"; background: var(--sage); color: var(--pine); }
-.trait-minus { color: var(--rust); }
-.trait-minus::before { content: "!"; border: 1px solid currentColor; }
+.fact-good dd::before { content: "✓"; background: var(--pine); color: var(--paper); }
+.fact-warn dd::before { content: "!"; border: 1.5px solid var(--rust); color: var(--rust); }
+.fact-registry.is-outside dd small { color: var(--rust); }
 
 .deal { margin-block: 0 var(--space-8); }
 .deal-lead { max-width: 60ch; margin-top: var(--space-3); color: var(--muted); }
@@ -700,10 +717,11 @@ button.variety-photo:hover img { opacity: .88; }
 
 @media (max-width: 58rem) {
   .column-heads { display: none; }
-  .variety { grid-template-columns: 1fr; row-gap: var(--space-2); padding-inline: 0; }
+  .variety { grid-template-columns: minmax(0, 1fr); padding: var(--space-3); border-radius: .8rem; }
+  .crop-heading { padding-inline: var(--space-1); }
+  .facts { grid-column: 1; order: 1; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+  .fact-wide { grid-column: 1 / -1; }
   .lots { grid-column: 1; grid-template-columns: 1fr; order: 2; }
-  .variety-details { grid-column: 1; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); padding-inline: var(--space-3); }
-  .variety-details .specs, .variety-notes { grid-column: 1; padding-inline: 0; }
   .lot { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--space-2); }
   .field { position: static; display: block; width: auto; height: auto; clip-path: none; overflow: visible; color: var(--muted); font-size: .75rem; }
 }
