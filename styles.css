@@ -850,12 +850,13 @@ html:has(.cart-panel[open]) { overflow: hidden; }
 }
 
 /* Форма заявки (order-form.js) под списком партий */
-.cart-panel.is-empty .order-form { display: none; }
+/* Пустой заявке форма не нужна; в режиме согласования видна всегда, там вопросы к ней */
+html:not(.review) .cart-panel.is-empty .order-form { display: none; }
 .order-form, .order-done { display: grid; gap: var(--space-6); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--rule); }
 .order-title { font: 400 1.25rem/1.2 var(--display); }
 .order-title:focus { outline: none; }
 .order-lead, .order-hint { color: var(--muted); font-size: .875rem; }
-.order-lead { margin-top: calc(-1 * var(--space-5, 1.25rem)); }
+.order-lead { margin-top: calc(-1 * var(--space-4)); }
 .order-group { display: grid; gap: var(--space-3); min-width: 0; margin: 0; padding: 0; border: 0; }
 .order-group legend {
   margin-bottom: var(--space-3);

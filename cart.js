@@ -298,13 +298,20 @@
     renderFab();
   }
 
+  // Модальный <dialog> рисуется поверх всего, и подсказки из <body> (коды репродукции,
+  // вопросы согласования) оказались бы под затемнением. Пока панель открыта, они живут в ней.
+  const floatingTips = [...document.querySelectorAll(".generation-tip, .check-tip")];
+
   function openPanel() {
-    if (!panel.open) panel.showModal();
+    if (panel.open) return;
+    panel.append(...floatingTips);
+    panel.showModal();
   }
 
   function bindPanel() {
     fab.addEventListener("click", openPanel);
     panel.querySelector(".cart-close").addEventListener("click", () => panel.close());
+    panel.addEventListener("close", () => document.body.append(...floatingTips));
     // Клик по затемнению вокруг панели закрывает её.
     panel.addEventListener("click", (event) => {
       if (event.target === panel) panel.close();
@@ -319,6 +326,18 @@
       });
     }
   }
+
+  // Якорь на элемент внутри панели (например, «Показать на странице» у вопроса согласования):
+  // открываем панель и прокручиваем к нему. Скрытый блок формы сначала покажет order-form.js,
+  // поэтому прокрутку откладываем на кадр.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    const target = link && link.hash.length > 1 && document.getElementById(link.hash.slice(1));
+    if (!target || !panel.contains(target)) return;
+    event.preventDefault();
+    openPanel();
+    requestAnimationFrame(() => target.scrollIntoView({ block: "center" }));
+  });
 
   // Заявку правят в другой вкладке — подхватываем изменения.
   window.addEventListener("storage", (event) => {

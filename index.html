@@ -8,7 +8,7 @@
   <title>Каталог семян и картофеля — СибНИИСХиТ</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css?v=5.4.4">
-  <link rel="stylesheet" href="styles.css?v=2026-12-18p">
+  <link rel="stylesheet" href="styles.css?v=2026-12-18q">
 </head>
 <body id="top">
   <a class="skip" href="#assortment">К ассортименту</a>
@@ -671,7 +671,7 @@
         <li class="deal-step">
           <span class="deal-actor deal-actor-buyer">Вы</span>
           <h3>Заявка</h3>
-          <p>Укажите культуру, сорт, репродукцию и&nbsp;объём. Отдел подтвердит наличие и&nbsp;цену.</p>
+          <p>Укажите культуру, сорт, репродукцию и&nbsp;<mark class="check" data-q="lot-step" data-question="Объём в заявке: на сайте кнопки «+» и «−» меняют объём на 1 000 кг у зерновых, на 100 кг у картофеля и на 10 кг у льна и трав, в поле можно вписать любое число до остатка партии. Есть ли минимальная партия или фасовка (мешки, биг-бэги, сетки), под которую нужно подстроить шаг?">объём</mark>. Отдел подтвердит наличие и&nbsp;цену.</p>
         </li>
         <li class="deal-step">
           <span class="deal-actor deal-actor-both">Вместе</span>
@@ -800,7 +800,7 @@
             <legend>Где находится организация</legend>
             <div class="choice-row">
               <label class="choice"><input type="radio" name="location" value="tomsk" required> Томская область</label>
-              <label class="choice"><input type="radio" name="location" value="other"> Другой регион</label>
+              <label class="choice"><input type="radio" name="location" value="other"> <mark class="check" data-q="quarantine" data-question="Карантинный сертификат для покупателя не из Томской области: кто его оформляет — институт или покупатель, сколько это занимает и оплачивается ли отдельно? От ответа зависит подсказка в форме заявки.">Другой регион</mark></label>
             </div>
             <div class="order-when" data-show-when="location=other">
               <label class="field"><span class="field-label">Регион</span><input name="region" autocomplete="address-level1" required></label>
@@ -861,7 +861,7 @@
 
           <label class="field"><span class="field-label">Комментарий <span class="field-optional">необязательно</span></span><textarea name="comment" rows="3" placeholder="Сроки вывоза, вопросы по&nbsp;партиям"></textarea></label>
 
-          <label class="choice order-consent"><input type="checkbox" name="consent" required> <span>Согласен на&nbsp;обработку персональных данных для&nbsp;подготовки договора</span></label>
+          <label class="choice order-consent"><input type="checkbox" name="consent" required> <span><mark class="check" data-q="consent" data-question="Согласие на обработку персональных данных в форме заявки: есть ли у института или СФНЦА РАН политика обработки персональных данных, на которую можно сослаться? Если нет, подойдёт ли формулировка «Согласен на обработку персональных данных для подготовки договора»?">Согласен на&nbsp;обработку персональных данных для&nbsp;подготовки договора</mark></span></label>
 
           <p class="order-error" role="alert" hidden></p>
           <button class="order-submit" type="submit">Отправить заявку</button>
@@ -878,14 +878,14 @@
   <div id="generation-tip" class="generation-tip" role="status" hidden></div>
   <div id="region-tip" class="generation-tip" role="status" hidden></div>
   <div id="check-tip" class="check-tip review-only" role="group" aria-label="Вопрос на согласование" hidden></div>
-  <script src="tooltip.js?v=2026-12-18p" defer></script>
-  <script src="generations.js?v=2026-12-18p" defer></script>
-  <script src="regions.js?v=2026-12-18p" defer></script>
-  <script src="catalog-navigation.js?v=2026-12-18p" defer></script>
-  <script src="photos/manifest.js?v=2026-12-18p" defer></script>
-  <script src="photos.js?v=2026-12-18p" defer></script>
-  <script src="cart.js?v=2026-12-18p" defer></script>
-  <script src="order-form.js?v=2026-12-18p" defer></script>
-  <script src="review.js?v=2026-12-18p" defer></script>
+  <script src="tooltip.js?v=2026-12-18q" defer></script>
+  <script src="generations.js?v=2026-12-18q" defer></script>
+  <script src="regions.js?v=2026-12-18q" defer></script>
+  <script src="catalog-navigation.js?v=2026-12-18q" defer></script>
+  <script src="photos/manifest.js?v=2026-12-18q" defer></script>
+  <script src="photos.js?v=2026-12-18q" defer></script>
+  <script src="cart.js?v=2026-12-18q" defer></script>
+  <script src="order-form.js?v=2026-12-18q" defer></script>
+  <script src="review.js?v=2026-12-18q" defer></script>
 </body>
 </html>
