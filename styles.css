@@ -95,7 +95,7 @@ h1 {
   letter-spacing: -.02em;
 }
 h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing: -.025em; }
-.catalog-date { max-width: 72ch; color: var(--sage); font-size: .875rem; }
+.catalog-date { max-width: 52rem; color: var(--sage); font-size: .875rem; }
 .header-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 .header-links a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.75rem; }
 h1, h2, h3 { text-wrap: balance; }
