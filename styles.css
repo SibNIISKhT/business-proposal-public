@@ -288,7 +288,8 @@ button.variety-photo:hover img { opacity: .9; }
   font: 400 1.5rem/1.15 var(--display);
   letter-spacing: -.01em;
 }
-.variety-registry { margin-top: var(--space-1); color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+.variety-registry, .variety-originator { margin-top: var(--space-1); color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+.variety-originator { margin-top: 0; }
 .variety-price {
   color: var(--muted);
   font-size: .875rem;
@@ -341,7 +342,6 @@ button.variety-photo:hover img { opacity: .9; }
 .offer-volume { grid-area: volume; }
 .offer-price { grid-area: price; justify-self: end; font-size: .875rem; line-height: 1.15; white-space: nowrap; }
 .offer-price b { color: var(--pine); font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
-.offer-kind { grid-column: 1 / span 2; grid-row: 1 / span 2; color: var(--ink); font-weight: 600; }
 
 .generation-code {
   position: relative;
@@ -362,6 +362,19 @@ button.variety-photo:hover img { opacity: .9; }
 }
 .generation-code::after { content: ""; position: absolute; inset: -.5rem -.3rem; }
 .generation-code:hover { background: var(--sage); }
+.region-count {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: .16em;
+  cursor: pointer;
+}
+.region-count::after { content: ""; position: absolute; inset: -.4rem -.2rem; }
+.region-count:hover { color: var(--pine); }
 .generation-tip {
   position: fixed;
   z-index: 2;
@@ -409,7 +422,7 @@ button.variety-photo:hover img { opacity: .9; }
 }
 
 .deal { margin-block: var(--space-16) var(--space-12); }
-.deal-lead, .deal-alert, .timeline-total { max-width: 46rem; }
+.deal-lead, .deal-alert { max-width: 46rem; }
 .deal-lead { margin-top: var(--space-3); color: var(--muted); }
 .deal-alert {
   margin-top: var(--space-4);
@@ -423,7 +436,7 @@ button.variety-photo:hover img { opacity: .9; }
 .deal-steps {
   --dot: 2.25rem;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-1) var(--space-4);
   margin: var(--space-8) 0 0;
   padding: 0;
@@ -433,7 +446,7 @@ button.variety-photo:hover img { opacity: .9; }
 .deal-step {
   position: relative;
   display: grid;
-  grid-row: span 6;
+  grid-row: span 4;
   grid-template-rows: subgrid;
   align-content: start;
   counter-increment: deal-step;
@@ -470,14 +483,6 @@ button.variety-photo:hover img { opacity: .9; }
 }
 .deal-step h3 { align-self: start; font-size: 1rem; line-height: 1.25; }
 .deal-step p { color: var(--muted); }
-.deal-step .deal-time {
-  align-self: start;
-  margin-top: var(--space-1);
-  padding-inline-start: var(--space-2);
-  border-inline-start: 2px solid var(--ochre);
-  color: var(--ink);
-  font-size: .8125rem;
-}
 .deal-actor {
   justify-self: start;
   align-self: start;
@@ -492,81 +497,13 @@ button.variety-photo:hover img { opacity: .9; }
 }
 .deal-actor-seller { color: var(--paper); }
 .deal-actor-both { color: var(--ink); }
-.deal-step .deal-days {
-  justify-self: start;
-  align-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: .3rem;
-  padding: .05rem .45rem;
-  border: 1px solid var(--ochre);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  font-size: .8125rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.deal-days::before {
-  content: "";
-  width: .7rem;
-  height: .7rem;
-  border: 1.5px solid var(--ochre);
-  border-radius: 50%;
-  background: linear-gradient(var(--ochre), var(--ochre)) 50% 25% / 1.5px 35% no-repeat,
-              linear-gradient(var(--ochre), var(--ochre)) 70% 50% / 30% 1.5px no-repeat;
-}
 
 /* Роли: «Вы» — тёплый песок, «Вместе» — шалфей, «Институт» — хвоя */
-:is(.deal-actor-buyer, .timeline-buyer) { --role: var(--role-buyer); }
-:is(.deal-actor-both, .timeline-both) { --role: var(--role-both); }
-:is(.deal-actor-seller, .timeline-seller) { --role: var(--pine); }
+.deal-actor-buyer { --role: var(--role-buyer); }
+.deal-actor-both { --role: var(--role-both); }
+.deal-actor-seller { --role: var(--pine); }
 
-.deal-timeline { margin-top: var(--space-10); }
-.deal-timeline figcaption, .prep-intro h3 { font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.15 var(--display); }
-.timeline-bar {
-  display: flex;
-  gap: 2px;
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.timeline-bar li {
-  flex: var(--days) 1 0;
-  min-width: 2.6rem;
-  display: grid;
-  gap: .2rem;
-  font-size: .75rem;
-  font-variant-numeric: tabular-nums;
-}
-.timeline-bar li::before, .timeline-legend li::before { content: ""; background: var(--role, var(--sage)); }
-.timeline-bar li::before { height: .9rem; border-radius: .2rem; }
-.timeline-bar li:first-child::before { border-radius: .45rem .2rem .2rem .45rem; }
-.timeline-bar li:last-child::before { border-radius: .2rem .45rem .45rem .2rem; }
-.timeline-step {
-  display: inline-grid;
-  place-items: center;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 50%;
-  background: var(--pine);
-  color: var(--paper);
-  font-size: .75rem;
-  font-weight: 700;
-}
-.timeline-days { color: var(--muted); white-space: nowrap; }
-.timeline-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--muted);
-  font-size: .75rem;
-}
-.timeline-legend li { display: flex; align-items: center; gap: .35rem; }
-.timeline-legend li::before { width: .9rem; height: .55rem; border-radius: .15rem; }
-.timeline-total { margin-top: var(--space-3); font-size: .875rem; }
+.prep-intro h3 { font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.15 var(--display); }
 
 .deal-prep {
   margin-top: var(--space-10);
