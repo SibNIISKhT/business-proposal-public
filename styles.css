@@ -358,40 +358,52 @@ button.variety-photo:hover img { opacity: .88; }
 .price strong { font-size: 1.07rem; }
 .unit { color: var(--muted); font-size: .84rem; }
 .variety-description { margin-top: var(--space-1); color: var(--muted); font-size: .875rem; }
-/* Характеристики сорта: «показатель — значение», шкала полегания, плюсы и минусы */
+/* Характеристики сорта: полоса на всю ширину карточки — цифры слева, особенности и Госреестр справа */
+.variety-details {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  margin-top: var(--space-1);
+  padding: var(--space-3) 0;
+  border-radius: .45rem;
+  background: color-mix(in srgb, var(--sage) 45%, var(--paper));
+}
+.variety-details .specs { grid-column: 1; padding-inline-start: var(--space-3); }
+.variety-notes { grid-column: 2 / -1; min-width: 0; padding-inline-end: var(--space-3); }
 .specs {
-  clear: both;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
-  gap: .55rem 1rem;
-  margin: var(--space-2) 0 0;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--rule);
+  gap: .6rem 1rem;
+  margin: 0;
 }
 .specs > div { min-width: 0; }
-.specs dt { color: var(--muted); font-size: .7rem; line-height: 1.25; }
+.specs dt { color: var(--muted); font-size: .72rem; line-height: 1.25; }
 .specs dd {
-  margin: .1rem 0 0;
+  margin: .15rem 0 0;
   color: var(--ink);
-  font-size: .92rem;
+  font-size: .95rem;
   font-weight: 650;
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
 }
-.specs dd small { color: var(--muted); font-size: .72rem; font-weight: 400; }
+.specs dd small { display: block; margin-top: .1rem; color: var(--muted); font-size: .72rem; font-weight: 400; }
+.spec-score dd small { display: inline; }
 .spec-score dd::after {
   content: "";
   display: block;
+  max-width: 8rem;
   height: .25rem;
-  margin-top: .3rem;
+  margin-top: .35rem;
   border-radius: 1rem;
   background: linear-gradient(90deg, var(--pine) calc(var(--score) * 100%), var(--rule) 0);
 }
-.specs:has(> .spec-registry:only-child) { clear: none; margin-top: .3rem; padding-top: 0; border-top: 0; }
-.spec-registry { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; }
-.spec-registry dd { margin: 0; font-size: .8rem; }
-.spec-registry.is-outside dd small { color: var(--rust); }
-.traits { list-style: none; margin: var(--space-2) 0 0; padding: 0; font-size: .8rem; line-height: 1.4; }
+.registry { color: var(--muted); font-size: .78rem; line-height: 1.4; }
+.registry b { color: var(--ink); font-weight: 650; }
+.registry.is-outside .registry-regions { color: var(--rust); }
+.identity .registry { margin-top: .2rem; }
+.traits + .registry { margin-top: var(--space-2); }
+.traits { list-style: none; margin: 0; padding: 0; font-size: .85rem; line-height: 1.4; }
 .traits li { position: relative; padding-inline-start: 1.3rem; }
 .traits li + li { margin-top: .2rem; }
 .traits li::before {
@@ -689,7 +701,9 @@ button.variety-photo:hover img { opacity: .88; }
 @media (max-width: 58rem) {
   .column-heads { display: none; }
   .variety { grid-template-columns: 1fr; row-gap: var(--space-2); padding-inline: 0; }
-  .lots { grid-column: 1; grid-template-columns: 1fr; }
+  .lots { grid-column: 1; grid-template-columns: 1fr; order: 2; }
+  .variety-details { grid-column: 1; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); padding-inline: var(--space-3); }
+  .variety-details .specs, .variety-notes { grid-column: 1; padding-inline: 0; }
   .lot { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--space-2); }
   .field { position: static; display: block; width: auto; height: auto; clip-path: none; overflow: visible; color: var(--muted); font-size: .75rem; }
 }
