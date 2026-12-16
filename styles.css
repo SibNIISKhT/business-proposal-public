@@ -92,11 +92,14 @@ h1 {
   margin-block: var(--space-1) var(--space-2);
   font-size: clamp(2rem, 5vw, 4rem);
   line-height: 1.05;
-  letter-spacing: -.045em;
+  letter-spacing: -.02em;
 }
 h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing: -.025em; }
-.catalog-date { color: var(--sage); font-size: .88rem; }
-.header-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.catalog-date { max-width: 72ch; color: var(--sage); font-size: .875rem; }
+.header-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.header-links a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.75rem; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 .terms {
   display: flex;
