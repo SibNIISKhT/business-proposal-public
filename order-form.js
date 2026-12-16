@@ -1,5 +1,5 @@
-// Форма заявки в панели (cart.js): контакты, местонахождение, НДС, реквизиты файлом или вручную,
-// подписант. Состав полей — по переписке с отделом коммерциализации.
+// Форма заявки в панели (cart.js): контакты, местонахождение, НДС, реквизиты файлом или вручную.
+// Подписанта не спрашиваем (решение Романа): отдел уточнит при звонке. Состав полей — по переписке с отделом коммерциализации.
 // Обязателен только телефон: остальное отдел уточнит при звонке.
 // Отправки пока нет: сайт статический. submitOrder() собирает данные и показывает заглушку;
 // когда появится приёмник заявок, достаточно добавить fetch туда.
@@ -219,12 +219,6 @@
           account: digits(value("account")),
         }
         : { mode: "file", file: card.files[0] ? { name: card.files[0].name, size: card.files[0].size, type: card.files[0].type } : null },
-      signer: {
-        name: value("signerName"),
-        position: value("signerPosition"),
-        basis: value("signerBasis"),
-        ...(value("signerBasis") === "proxy" ? { proxyNumber: value("proxyNumber"), proxyDate: value("proxyDate") } : {}),
-      },
       comment: value("comment"),
     };
   }

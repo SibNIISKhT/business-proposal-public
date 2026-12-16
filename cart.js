@@ -1,7 +1,8 @@
-// Заявка (корзина): покупатель выбирает партии и объём, состав открывается в боковой панели.
+// Заявка (корзина): «В заявку» сразу добавляет партию, состав открывается в боковой панели.
 // Партии описаны в разметке: <li class="lot" data-lot data-price [data-stock]>. Без data-stock
 // объём «по запросу» (картофель) — потолка нет. Остаток партии — потолок объёма в заявке.
-// Объём покупатель вписывает сам: шага и минимальной партии нет (фасовка и вес биг-бэгов разные).
+// Объём необязателен: покупатель вписывает его в панели, если хочет (шага и минимальной партии нет —
+// фасовка и вес биг-бэгов разные). Позиция без объёма — kg = null, в суммы она не входит.
 // Состав хранится в localStorage этого браузера; цены и остатки всегда берутся из страницы.
 // Отправки пока нет: сайт статический, форма заявки — в order-form.js.
 (() => {
@@ -16,8 +17,6 @@
   const list = panel.querySelector(".cart-items");
   const lots = readLots();
   const cart = loadCart();
-  // Партии, у которых нажали «В заявку», но объём ещё не вписали: поле в плитке открыто, в заявке их нет.
-  const pending = new Set();
   const rows = new Map();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -49,10 +48,10 @@
     return result;
   }
 
-  // Объём в допустимых пределах: целое, не больше остатка. 0 — позиции нет.
+  // Объём в допустимых пределах: целое, не больше остатка. Пусто или 0 — объём не указан (null).
   function clampKg(lot, kg) {
     const value = Math.max(0, Math.round(Number(kg) || 0));
-    return lot.stock === null ? value : Math.min(value, lot.stock);
+    return (lot.stock === null ? value : Math.min(value, lot.stock)) || null;
   }
 
   // Из хранилища берём только партии, которые есть на странице, и обрезаем объём по остатку.
@@ -61,8 +60,7 @@
     try {
       for (const [id, kg] of JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? []) {
         const lot = lots.get(id);
-        const value = lot && clampKg(lot, kg);
-        if (value) result.set(id, value);
+        if (lot) result.set(id, clampKg(lot, kg));
       }
     } catch {
       // Битые или чужие данные — начинаем с пустой заявки.
@@ -78,15 +76,15 @@
     }
   }
 
+  // kg = null — позиция без объёма; undefined — убрать позицию из заявки.
   function setKg(id, kg) {
-    const value = clampKg(lots.get(id), kg);
-    if (value) cart.set(id, value);
-    else cart.delete(id);
+    if (kg === undefined) cart.delete(id);
+    else cart.set(id, clampKg(lots.get(id), kg));
     saveCart();
     render();
   }
 
-  // Поле объёма «[___] кг» с подсказкой об остатке. Один и тот же вид в плитке партии и в строке панели.
+  // Поле объёма «[___] кг» с подсказкой об остатке в строке панели. Пустое поле допустимо.
   function createStepper(lot) {
     const stepper = document.createElement("div");
     stepper.className = "qty";
@@ -108,37 +106,20 @@
       if (digits !== input.value) input.value = digits;
     });
     const commit = () => {
+      if (!cart.has(lot.id)) return;
       const typed = Number(input.value.replace(/\D/g, ""));
-      // Пустое поле у партии, которой ещё нет в заявке: ждём ввода, закроет его уход фокуса.
-      if (!typed && !cart.has(lot.id)) return;
-      pending.delete(lot.id);
       setKg(lot.id, typed);
       // Поле в фокусе render() не трогает — показываем принятое значение явно (например, обрезанное по остатку).
-      input.value = cart.has(lot.id) ? numberFormat.format(cart.get(lot.id)) : "";
-      if (!cart.has(lot.id)) afterRemove(lot, stepper);
-      else if (lot.stock !== null && typed > lot.stock) flashNote(stepper, `В наличии только ${formatKg(lot.stock)}`);
+      const kg = cart.get(lot.id);
+      input.value = kg ? numberFormat.format(kg) : "";
+      if (lot.stock !== null && typed > lot.stock) flashNote(stepper, `В наличии только ${formatKg(lot.stock)}`);
     };
     input.addEventListener("change", commit);
     input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         event.preventDefault();
         commit();
-      } else if (event.key === "Escape" && pending.has(lot.id)) {
-        // Передумали добавлять: возвращаем кнопку «В заявку». В панели Escape закрывает диалог, как обычно.
-        event.preventDefault();
-        pending.delete(lot.id);
-        render();
-        lot.element.querySelector(".lot-add").focus();
       }
-    });
-    // Ушли из пустого поля, так и не вписав объём, — партия не добавлена, снова показываем «В заявку».
-    // Проверяем после смены фокуса: клик по «весь остаток» внутри поля закрывать его не должен.
-    stepper.addEventListener("focusout", () => {
-      setTimeout(() => {
-        if (!pending.has(lot.id) || stepper.contains(document.activeElement)) return;
-        pending.delete(lot.id);
-        render();
-      });
     });
 
     const note = stepper.querySelector(".qty-note");
@@ -148,7 +129,6 @@
     });
     note.addEventListener("click", (event) => {
       if (!event.target.closest(".qty-all")) return;
-      pending.delete(lot.id);
       setKg(lot.id, lot.stock);
       input.focus();
     });
@@ -157,7 +137,7 @@
 
   function updateStepper(stepper, lot, kg) {
     const input = stepper.querySelector(".qty-input");
-    if (kg && (document.activeElement !== input || input.value === "")) input.value = numberFormat.format(kg);
+    if (document.activeElement !== input || input.value === "") input.value = kg ? numberFormat.format(kg) : "";
     const atMax = lot.stock !== null && kg >= lot.stock;
 
     // Подпись меняем, только когда меняется её смысл: иначе пропадёт фокус с «весь остаток».
@@ -183,42 +163,29 @@
     }, 2500);
   }
 
-  // Позиция убрана: в плитке снова кнопка «В заявку», фокус переводим на неё,
-  // чтобы клавиатура не потерялась в исчезнувшем поле.
-  function afterRemove(lot, stepper) {
-    if (lot.element.contains(stepper)) lot.element.querySelector(".lot-add").focus();
-    else (list.querySelector(".cart-item:not(.is-leaving) .qty-input") ?? panel.querySelector(".cart-close")).focus();
-  }
-
-  // Кнопка «В заявку» и поле объёма в каждой плитке партии.
+  // Кнопка в каждой плитке партии: «В заявку» добавляет без объёма, «В заявке ✓» открывает панель.
   function mountLotControls(lot) {
     const box = document.createElement("div");
     box.className = "lot-cart";
     const add = document.createElement("button");
     add.type = "button";
     add.className = "lot-add";
-    add.textContent = "В заявку";
-    add.setAttribute("aria-label", `Добавить в заявку: ${lot.name}, ${lot.code}, ${lot.harvest}`);
-    // Объёма по умолчанию нет: открываем пустое поле, в заявку партия попадёт, когда объём впишут.
     add.addEventListener("click", () => {
-      pending.add(lot.id);
-      const input = lot.element.querySelector(".qty-input");
-      input.value = "";
-      render();
-      input.focus();
+      if (cart.has(lot.id)) openPanel(lot.id);
+      else setKg(lot.id, null);
     });
-    box.append(add, createStepper(lot));
+    box.append(add);
     lot.element.append(box);
   }
 
   function renderLot(lot) {
-    const kg = cart.get(lot.id);
-    const open = Boolean(kg) || pending.has(lot.id);
-    lot.element.classList.toggle("in-cart", Boolean(kg));
-    lot.element.querySelector(".lot-add").hidden = open;
-    const stepper = lot.element.querySelector(".qty");
-    stepper.hidden = !open;
-    if (open) updateStepper(stepper, lot, kg);
+    const added = cart.has(lot.id);
+    lot.element.classList.toggle("in-cart", added);
+    const button = lot.element.querySelector(".lot-add");
+    if (button.classList.contains("is-added") === added && button.textContent) return;
+    button.classList.toggle("is-added", added);
+    button.textContent = added ? "В заявке ✓" : "В заявку";
+    button.setAttribute("aria-label", `${added ? "Открыть заявку" : "Добавить в заявку"}: ${lot.name}, ${lot.code}, ${lot.harvest}`);
   }
 
   function createRow(lot) {
@@ -239,7 +206,7 @@
     remove.addEventListener("click", () => {
       const others = [...list.querySelectorAll(".cart-item:not(.is-leaving)")].filter((item) => item !== row);
       const next = others.find((item) => row.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING) ?? others.at(-1);
-      setKg(lot.id, 0);
+      setKg(lot.id, undefined);
       (next?.querySelector(".cart-item-remove") ?? panel.querySelector(".cart-close")).focus();
     });
     row.querySelector(".cart-item-head").after(createStepper(lot));
@@ -263,13 +230,16 @@
       }
       const row = rows.get(id);
       updateStepper(row.querySelector(".qty"), lot, kg);
-      row.querySelector(".cart-item-sum").textContent = formatRub(lot.price * kg);
+      row.querySelector(".cart-item-sum").textContent = kg ? formatRub(lot.price * kg) : "";
     }
     const empty = cart.size === 0;
     // Пока заявка пустая, форму не показываем: отправлять нечего.
     panel.classList.toggle("is-empty", empty);
     panel.querySelector(".cart-empty").hidden = !empty;
-    panel.querySelector(".cart-summary").hidden = empty;
+    // Итог считаем только по позициям с объёмом; если объёма нет ни у одной — итога нет.
+    const priced = [...cart.values()].filter(Boolean).length;
+    panel.querySelector(".cart-summary").hidden = priced === 0;
+    panel.querySelector(".cart-sum-partial").hidden = priced === cart.size;
     updateTotal(panel.querySelector(".cart-total"), formatRub(totalRub()));
   }
 
@@ -304,7 +274,7 @@
 
   function totalRub() {
     let total = 0;
-    for (const [id, kg] of cart) total += lots.get(id).price * kg;
+    for (const [id, kg] of cart) total += lots.get(id).price * (kg ?? 0);
     return total;
   }
 
@@ -328,9 +298,12 @@
       void countEl.offsetWidth;
       countEl.classList.add("is-bumped");
     }
-    fab.querySelector(".cart-fab-total").textContent = formatRub(totalRub());
-    fab.setAttribute("aria-label",
-      `Заявка: ${count} ${plural(count, "позиция", "позиции", "позиций")}, примерно ${formatRub(totalRub())}`);
+    const total = totalRub();
+    const totalEl = fab.querySelector(".cart-fab-total");
+    totalEl.hidden = total === 0;
+    totalEl.textContent = formatRub(total);
+    fab.setAttribute("aria-label", `Заявка: ${count} ${plural(count, "позиция", "позиции", "позиций")}`
+      + (total ? `, примерно ${formatRub(total)}` : ""));
   }
 
   function render() {
@@ -343,14 +316,17 @@
   // вопросы согласования) оказались бы под затемнением. Пока панель открыта, они живут в ней.
   const floatingTips = [...document.querySelectorAll(".generation-tip, .check-tip")];
 
-  function openPanel() {
-    if (panel.open) return;
-    panel.append(...floatingTips);
-    panel.showModal();
+  // lotId — партия, у которой нажали «В заявке ✓»: прокручиваем панель к её строке.
+  function openPanel(lotId) {
+    if (!panel.open) {
+      panel.append(...floatingTips);
+      panel.showModal();
+    }
+    rows.get(lotId)?.scrollIntoView({ block: "nearest" });
   }
 
   function bindPanel() {
-    fab.addEventListener("click", openPanel);
+    fab.addEventListener("click", () => openPanel());
     panel.querySelector(".cart-close").addEventListener("click", () => panel.close());
     panel.addEventListener("close", () => document.body.append(...floatingTips));
     // Клик по затемнению вокруг панели закрывает её.
@@ -367,6 +343,25 @@
       });
     }
   }
+
+  // Кнопка заявки стоит справа в одном ряду с липким меню групп и едет вместе с ним;
+  // когда меню уходит вверх (после каталога), кнопка остаётся в правом верхнем углу.
+  // Меню сжимается на ширину кнопки (--cart-fab-w), чтобы они не перекрывались.
+  const categoryNav = document.querySelector(".category-nav");
+  let fabFrame;
+  function placeFab() {
+    fabFrame = undefined;
+    const minTop = parseFloat(getComputedStyle(categoryNav).insetBlockStart) || 0;
+    fab.style.top = `${Math.max(minTop, categoryNav.getBoundingClientRect().top)}px`;
+  }
+  const schedulePlaceFab = () => { fabFrame ??= requestAnimationFrame(placeFab); };
+  window.addEventListener("scroll", schedulePlaceFab, { passive: true });
+  window.addEventListener("resize", schedulePlaceFab);
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--cart-fab-w", `${fab.offsetWidth}px`);
+    schedulePlaceFab();
+  }).observe(fab);
+  placeFab();
 
   // Якорь на элемент внутри панели (например, «Показать на странице» у вопроса согласования):
   // открываем панель и прокручиваем к нему. Скрытый блок формы сначала покажет order-form.js,
@@ -401,7 +396,7 @@
       const lot = lots.get(id);
       return {
         lot: id, crop: lot.crop, variety: lot.name, generation: lot.code, harvest: lot.harvest,
-        priceRubPerKg: lot.price, kg, sumRub: lot.price * kg, volumeOnRequest: lot.stock === null,
+        priceRubPerKg: lot.price, kg, sumRub: kg === null ? null : lot.price * kg, volumeOnRequest: lot.stock === null,
       };
     }),
     totalRub,

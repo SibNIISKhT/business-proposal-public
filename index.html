@@ -8,7 +8,7 @@
   <title>Каталог семян и картофеля — СибНИИСХиТ</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css?v=5.4.4">
-  <link rel="stylesheet" href="styles.css?v=2026-12-18u">
+  <link rel="stylesheet" href="styles.css?v=2026-12-18v">
 </head>
 <body id="top">
   <a class="skip" href="#assortment">К ассортименту</a>
@@ -780,6 +780,7 @@
           <p class="cart-empty">В&nbsp;заявке пока ничего нет. Выберите партии в&nbsp;ассортименте кнопкой «В&nbsp;заявку». <a href="#assortment">К&nbsp;ассортименту</a></p>
           <div class="cart-summary">
             <p class="cart-sum-line"><span>Итого с&nbsp;НДС</span> <b class="cart-total"></b></p>
+            <p class="cart-sum-partial" hidden>Без позиций, где не&nbsp;указан объём.</p>
             <p class="cart-sum-note">Сумма предварительная: цену и&nbsp;наличие подтвердит отдел коммерциализации.</p>
           </div>
         </section>
@@ -803,7 +804,100 @@
               <label class="choice"><input type="radio" name="location" value="other"> Другой регион</label>
             </div>
             <div class="order-when" data-show-when="location=other">
-              <label class="field"><span class="field-label">Регион</span><input name="region" autocomplete="address-level1"></label>            </div>
+              <label class="field"><span class="field-label">Регион</span>
+                <select name="region" autocomplete="address-level1">
+                <option value="">Выберите регион</option>
+                <option>Республика Адыгея</option>
+                <option>Республика Алтай</option>
+                <option>Алтайский край</option>
+                <option>Амурская область</option>
+                <option>Архангельская область</option>
+                <option>Астраханская область</option>
+                <option>Республика Башкортостан</option>
+                <option>Белгородская область</option>
+                <option>Брянская область</option>
+                <option>Республика Бурятия</option>
+                <option>Владимирская область</option>
+                <option>Волгоградская область</option>
+                <option>Вологодская область</option>
+                <option>Воронежская область</option>
+                <option>Республика Дагестан</option>
+                <option>Донецкая Народная Республика</option>
+                <option>Еврейская автономная область</option>
+                <option>Забайкальский край</option>
+                <option>Запорожская область</option>
+                <option>Ивановская область</option>
+                <option>Республика Ингушетия</option>
+                <option>Иркутская область</option>
+                <option>Кабардино-Балкарская Республика</option>
+                <option>Калининградская область</option>
+                <option>Республика Калмыкия</option>
+                <option>Калужская область</option>
+                <option>Камчатский край</option>
+                <option>Карачаево-Черкесская Республика</option>
+                <option>Республика Карелия</option>
+                <option>Кемеровская область — Кузбасс</option>
+                <option>Кировская область</option>
+                <option>Республика Коми</option>
+                <option>Костромская область</option>
+                <option>Краснодарский край</option>
+                <option>Красноярский край</option>
+                <option>Республика Крым</option>
+                <option>Курганская область</option>
+                <option>Курская область</option>
+                <option>Ленинградская область</option>
+                <option>Липецкая область</option>
+                <option>Луганская Народная Республика</option>
+                <option>Магаданская область</option>
+                <option>Республика Марий Эл</option>
+                <option>Республика Мордовия</option>
+                <option>Москва</option>
+                <option>Московская область</option>
+                <option>Мурманская область</option>
+                <option>Ненецкий автономный округ</option>
+                <option>Нижегородская область</option>
+                <option>Новгородская область</option>
+                <option>Новосибирская область</option>
+                <option>Омская область</option>
+                <option>Оренбургская область</option>
+                <option>Орловская область</option>
+                <option>Пензенская область</option>
+                <option>Пермский край</option>
+                <option>Приморский край</option>
+                <option>Псковская область</option>
+                <option>Ростовская область</option>
+                <option>Рязанская область</option>
+                <option>Самарская область</option>
+                <option>Санкт-Петербург</option>
+                <option>Саратовская область</option>
+                <option>Республика Саха (Якутия)</option>
+                <option>Сахалинская область</option>
+                <option>Свердловская область</option>
+                <option>Севастополь</option>
+                <option>Республика Северная Осетия — Алания</option>
+                <option>Смоленская область</option>
+                <option>Ставропольский край</option>
+                <option>Тамбовская область</option>
+                <option>Республика Татарстан</option>
+                <option>Тверская область</option>
+                <option>Тульская область</option>
+                <option>Республика Тыва</option>
+                <option>Тюменская область</option>
+                <option>Удмуртская Республика</option>
+                <option>Ульяновская область</option>
+                <option>Хабаровский край</option>
+                <option>Республика Хакасия</option>
+                <option>Ханты-Мансийский автономный округ — Югра</option>
+                <option>Херсонская область</option>
+                <option>Челябинская область</option>
+                <option>Чеченская Республика</option>
+                <option>Чувашская Республика</option>
+                <option>Чукотский автономный округ</option>
+                <option>Ямало-Ненецкий автономный округ</option>
+                <option>Ярославская область</option>
+                </select>
+              </label>
+            </div>
           </fieldset>
 
           <fieldset class="order-group">
@@ -842,21 +936,6 @@
             </div>
           </fieldset>
 
-          <fieldset class="order-group">
-            <legend>Кто подписывает договор</legend>
-            <label class="field"><span class="field-label">ФИО подписанта</span><input name="signerName"></label>
-            <label class="field"><span class="field-label">Должность</span><input name="signerPosition" placeholder="Директор"></label>
-            <p class="field-label order-basis-label" id="basis-label">Действует на&nbsp;основании</p>
-            <div class="choice-row" role="radiogroup" aria-labelledby="basis-label">
-              <label class="choice"><input type="radio" name="signerBasis" value="charter"> Устава</label>
-              <label class="choice"><input type="radio" name="signerBasis" value="proxy"> Доверенности</label>
-            </div>
-            <div class="order-when field-row" data-show-when="signerBasis=proxy">
-              <label class="field"><span class="field-label">Номер доверенности</span><input name="proxyNumber"></label>
-              <label class="field"><span class="field-label">Дата</span><input name="proxyDate" type="date"></label>
-            </div>
-          </fieldset>
-
           <label class="field"><span class="field-label">Комментарий</span><textarea name="comment" rows="3" placeholder="Сроки вывоза, вопросы по&nbsp;партиям"></textarea></label>
 
           <label class="choice order-consent"><input type="checkbox" name="consent"> <span>Согласен на&nbsp;обработку персональных данных для&nbsp;подготовки договора</span></label>
@@ -876,14 +955,14 @@
   <div id="generation-tip" class="generation-tip" role="status" hidden></div>
   <div id="region-tip" class="generation-tip" role="status" hidden></div>
   <div id="check-tip" class="check-tip review-only" role="group" aria-label="Вопрос на согласование" hidden></div>
-  <script src="tooltip.js?v=2026-12-18u" defer></script>
-  <script src="generations.js?v=2026-12-18u" defer></script>
-  <script src="regions.js?v=2026-12-18u" defer></script>
-  <script src="catalog-navigation.js?v=2026-12-18u" defer></script>
-  <script src="photos/manifest.js?v=2026-12-18u" defer></script>
-  <script src="photos.js?v=2026-12-18u" defer></script>
-  <script src="cart.js?v=2026-12-18u" defer></script>
-  <script src="order-form.js?v=2026-12-18u" defer></script>
-  <script src="review.js?v=2026-12-18u" defer></script>
+  <script src="tooltip.js?v=2026-12-18v" defer></script>
+  <script src="generations.js?v=2026-12-18v" defer></script>
+  <script src="regions.js?v=2026-12-18v" defer></script>
+  <script src="catalog-navigation.js?v=2026-12-18v" defer></script>
+  <script src="photos/manifest.js?v=2026-12-18v" defer></script>
+  <script src="photos.js?v=2026-12-18v" defer></script>
+  <script src="cart.js?v=2026-12-18v" defer></script>
+  <script src="order-form.js?v=2026-12-18v" defer></script>
+  <script src="review.js?v=2026-12-18v" defer></script>
 </body>
 </html>

@@ -654,7 +654,7 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 /* ===== Заявка (cart.js) ===== */
 [hidden] { display: none !important; }
 
-/* Кнопка «В заявку» и поле объёма внизу плитки партии */
+/* Кнопка «В заявку» внизу плитки партии */
 .lot-cart { align-self: stretch; margin-top: var(--space-3); }
 .lot-add {
   width: 100%;
@@ -670,6 +670,9 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 }
 .lot-add:hover { background: color-mix(in srgb, var(--pine) 82%, var(--ink)); }
 .lot-add:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+/* Партия уже в заявке: кнопка становится контурной и открывает панель */
+.lot-add.is-added { background: var(--paper); color: var(--pine); box-shadow: inset 0 0 0 1.5px var(--pine); }
+.lot-add.is-added:hover { background: var(--sage); }
 /* Партия уже в заявке — рамка плитки становится тёмно-зелёной */
 .lot.in-cart { border-color: var(--pine); box-shadow: inset 0 0 0 1px var(--pine); }
 
@@ -719,19 +722,22 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
   cursor: pointer;
 }
 
-/* Плавающая кнопка: появляется после первого добавления, открывает панель заявки */
+/* Кнопка заявки: появляется после первого добавления, открывает панель.
+   Стоит справа в ряду липкого меню групп, по правому краю колонки .wrap, той же высоты;
+   top выставляет cart.js — кнопка едет вместе с меню, а после каталога остаётся вверху. */
 .cart-fab {
   position: fixed;
-  right: max(var(--space-4), env(safe-area-inset-right));
-  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  top: var(--space-2);
+  right: max(var(--gutter), (100% - 78rem) / 2);
   z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 3rem;
-  padding: var(--space-2) var(--space-4) var(--space-2) .875rem;
+  height: calc(2.75rem + 2 * var(--space-1) + 2px);
+  padding: 0 var(--space-6) 0 var(--space-4);
   border: 0;
-  border-radius: 2rem;
+  border-radius: var(--r-lg);
+  font-size: 1.0625rem;
   background: var(--pine);
   color: var(--paper);
   font: inherit;
@@ -741,23 +747,23 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 }
 .cart-fab:hover { background: color-mix(in srgb, var(--pine) 82%, var(--ink)); }
 .cart-fab:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
-.cart-fab-icon { width: 1.35rem; height: 1.35rem; }
+.cart-fab-icon { width: 1.6rem; height: 1.6rem; }
 .cart-fab-count {
   display: inline-grid;
   place-items: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
-  padding: 0 .4rem;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 .45rem;
   border-radius: 1rem;
   background: var(--sand);
   color: var(--pine);
-  font-size: .8125rem;
+  font-size: .9375rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .cart-fab-total { font-weight: 400; font-variant-numeric: tabular-nums; opacity: .85; }
-/* Кнопка не должна закрывать низ страницы */
-.has-cart body { padding-bottom: 5rem; }
+/* Меню групп уступает место кнопке заявки в своём ряду */
+.has-cart .category-nav { margin-right: calc(var(--cart-fab-w, 0px) + var(--space-2)); }
 
 /* Панель заявки: справа на всю высоту, на телефоне — снизу */
 html:has(.cart-panel[open]) { overflow: hidden; }
@@ -840,7 +846,9 @@ html:has(.cart-panel[open]) { overflow: hidden; }
 
 @media (max-width: 43rem) {
   .lot-cart { flex-basis: 100%; }
-  .cart-fab { right: var(--space-3); bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
+  /* На телефоне в ряду с меню — только значок и счётчик */
+  .cart-fab { padding-inline: var(--space-3); }
+  .cart-fab-label, .cart-fab-total { display: none; }
   .cart-panel {
     inset: auto 0 0 0;
     width: 100%;
@@ -875,7 +883,7 @@ html:not(.review) .cart-panel.is-empty .order-form { display: none; }
 .field-label { color: var(--ink); font-size: .8125rem; font-weight: 600; }
 .field-optional, .field-help { color: var(--muted); font-size: .75rem; font-weight: 400; }
 .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
-.field input:not([type="file"]), .field textarea {
+.field input:not([type="file"]), .field textarea, .field select {
   width: 100%;
   min-height: 2.75rem;
   padding: .55rem .75rem;
@@ -888,7 +896,7 @@ html:not(.review) .cart-panel.is-empty .order-form { display: none; }
 }
 .field textarea { resize: vertical; line-height: 1.4; }
 .field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 60%, transparent); }
-.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--pine); outline-offset: -1px; border-color: var(--pine); }
+.field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 2px solid var(--pine); outline-offset: -1px; border-color: var(--pine); }
 .field input[type="file"] { max-width: 100%; font: inherit; font-size: .875rem; }
 .field input[type="file"]::file-selector-button {
   margin-right: var(--space-3);
@@ -901,13 +909,12 @@ html:not(.review) .cart-panel.is-empty .order-form { display: none; }
   font-weight: 600;
   cursor: pointer;
 }
-[aria-invalid="true"]:is(input, textarea) { border-color: var(--rust); }
+[aria-invalid="true"]:is(input, textarea, select) { border-color: var(--rust); }
 .field-error { display: block; color: var(--rust); font-size: .8125rem; line-height: 1.35; }
 
 .choice-row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
 .choice { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2rem; font-size: .9375rem; cursor: pointer; }
 .choice input { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--pine); }
-.order-basis-label { margin-top: var(--space-1); }
 .order-consent { align-items: flex-start; color: var(--muted); font-size: .875rem; }
 .order-consent input { margin-top: .15rem; flex: none; }
 
@@ -1110,10 +1117,9 @@ button.variety-photo img { transition: opacity .15s ease; }
   .order-submit:active, .order-back:active, .contact-email:active { transform: scale(.97); }
   button.variety-photo:active { transform: scale(.98); }
 
-  /* «В заявку» → поле объёма, новая строка в панели, условные поля формы: мягкое появление */
-  .qty, .cart-item, .order-when { transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
+  /* Новая строка в панели, условные поля формы: мягкое появление */
+  .cart-item, .order-when { transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
   @starting-style {
-    .qty { opacity: 0; transform: scale(.97); }
     .cart-item { opacity: 0; transform: translateY(.375rem); }
     .order-when { opacity: 0; transform: translateY(-.25rem); }
   }
@@ -1124,10 +1130,10 @@ button.variety-photo img { transition: opacity .15s ease; }
     .generation-tip, .check-tip { opacity: 0; transform: translateY(-4px); }
   }
 
-  /* Плавающая кнопка поднимается снизу после первого добавления */
+  /* Кнопка заявки проявляется после первого добавления */
   .cart-fab { transition-property: background-color, color, box-shadow, transform, opacity; transition-duration: .25s; }
   @starting-style {
-    .cart-fab { opacity: 0; transform: translateY(1rem); }
+    .cart-fab { opacity: 0; transform: scale(.94); }
   }
   /* Счётчик «подпрыгивает», когда меняется число позиций */
   .cart-fab-count.is-bumped { animation: cart-bump .3s var(--ease-out); }
