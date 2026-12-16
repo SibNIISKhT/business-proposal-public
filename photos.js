@@ -1,4 +1,4 @@
-// Фото сортов и групп: превью в каталоге, полноразмерные снимки — только в просмотрщике.
+// Фото сортов: превью в каталоге, полноразмерные снимки — только в просмотрщике.
 // Список фото сортов приходит из photos/manifest.js (собирается tools/build_photos.py).
 const viewer = document.querySelector(".photo-viewer");
 const viewerTitle = viewer.querySelector("#photo-viewer-title");
@@ -70,17 +70,6 @@ viewer.addEventListener("close", () => {
   viewerImage.removeAttribute("src");
   trigger?.focus({ preventScroll: true });
 });
-
-// Групповые архивные фото у заголовков разделов: один кадр.
-for (const preview of document.querySelectorAll(".photo-preview")) {
-  preview.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const image = preview.querySelector("img");
-    const caption = preview.closest("figure").querySelector("figcaption").textContent;
-    open([{ full: preview.href, thumb: image.currentSrc || image.src, alt: image.alt, caption: "" }], caption, preview);
-  });
-}
 
 // Фото сортов: заменяем заглушку кнопкой с превью, если в манифесте есть снимки.
 const manifest = window.CATALOG_PHOTOS ?? {};
