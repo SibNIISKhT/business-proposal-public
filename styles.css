@@ -302,17 +302,11 @@ button.variety-photo:hover img { opacity: .88; }
   padding-block: var(--space-3);
   border-bottom: 1px solid var(--rule);
 }
-.identity {
-  grid-column: 1;
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  column-gap: var(--space-3);
-  align-content: start;
-}
-.identity > :not(.variety-photo) { grid-column: 2; }
+.identity { grid-column: 1; display: flow-root; }
 
 .variety-photo {
-  grid-row: 1 / span 3;
+  float: left;
+  margin: .1rem var(--space-3) var(--space-1) 0;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -377,13 +371,11 @@ button.variety-photo:hover img { opacity: .88; }
 .unit { color: var(--muted); font-size: .84rem; }
 .variety-description { margin-top: var(--space-1); color: var(--muted); font-size: .875rem; }
 .variety-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .1rem 0;
   margin-top: var(--space-2);
   font-size: .8rem;
   line-height: 1.45;
 }
+.variety-facts > span { display: inline-block; max-width: 100%; }
 .variety-facts > span:not(:last-child)::after { content: "·"; margin-inline: .45em; color: var(--muted); font-weight: 700; }
 .fact-warn { color: #8a4b12; }
 .facts-source { color: var(--muted); font-style: italic; }
