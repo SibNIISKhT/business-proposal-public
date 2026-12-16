@@ -376,6 +376,17 @@ button.variety-photo:hover img { opacity: .88; }
 .price strong { font-size: 1.07rem; }
 .unit { color: var(--muted); font-size: .84rem; }
 .variety-description { margin-top: var(--space-1); color: var(--muted); font-size: .875rem; }
+.variety-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 0;
+  margin-top: var(--space-2);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.variety-facts > span:not(:last-child)::after { content: "·"; margin-inline: .45em; color: var(--muted); font-weight: 700; }
+.fact-warn { color: #8a4b12; }
+.facts-source { color: var(--muted); font-style: italic; }
 
 .deal { margin-block: 0 var(--space-8); }
 .deal-lead { max-width: 60ch; margin-top: var(--space-3); color: var(--muted); }
