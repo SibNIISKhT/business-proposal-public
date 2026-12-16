@@ -1,110 +1,137 @@
-// Фото сортов: превью в каталоге, полноразмерные снимки — только в просмотрщике.
-// Список фото сортов приходит из photos/manifest.js (собирается tools/build_photos.py).
-const viewer = document.querySelector(".photo-viewer");
-const viewerTitle = viewer.querySelector("#photo-viewer-title");
-const viewerCounter = viewer.querySelector(".photo-viewer-counter");
-const viewerFrame = viewer.querySelector(".photo-viewer-frame");
-const viewerImage = viewer.querySelector(".photo-viewer-image");
-const viewerCaption = viewer.querySelector(".photo-viewer-caption");
-const prevButton = viewer.querySelector(".photo-viewer-prev");
-const nextButton = viewer.querySelector(".photo-viewer-next");
-
-let gallery = [];
-let current = 0;
-let trigger;
-let swipeStart;
-
-function preload(photo) {
-  if (photo) new Image().src = photo.full;
-}
-
-function show(index) {
-  current = (index + gallery.length) % gallery.length;
-  const photo = gallery[current];
-
-  // Пока грузится большой файл, под ним видно размытое превью.
-  viewerFrame.classList.add("is-loading");
-  viewerFrame.style.setProperty("--thumb", `url("${photo.thumb}")`);
-  viewerFrame.style.aspectRatio = photo.w && photo.h ? `${photo.w} / ${photo.h}` : "";
-  viewerImage.alt = photo.alt;
-  viewerImage.src = photo.full;
-  viewerCaption.textContent = photo.caption;
-  viewerCaption.hidden = !photo.caption;
-  viewerCounter.textContent = gallery.length > 1 ? `${current + 1} / ${gallery.length}` : "";
-}
-
-function open(photos, title, from) {
-  gallery = photos;
-  trigger = from;
-  viewerTitle.textContent = title;
-  viewer.classList.toggle("is-single", photos.length < 2);
-  show(0);
-  viewer.showModal();
-}
-
-viewerImage.addEventListener("load", () => {
-  viewerFrame.classList.remove("is-loading");
-  preload(gallery[(current + 1) % gallery.length]);
-});
-
-prevButton.addEventListener("click", () => show(current - 1));
-nextButton.addEventListener("click", () => show(current + 1));
-viewer.querySelector(".photo-viewer-close").addEventListener("click", () => viewer.close());
-viewer.addEventListener("click", (event) => {
-  if (event.target === viewer) viewer.close();
-});
-viewer.addEventListener("keydown", (event) => {
-  if (gallery.length < 2) return;
-  if (event.key === "ArrowLeft") show(current - 1);
-  if (event.key === "ArrowRight") show(current + 1);
-});
-viewerFrame.addEventListener("pointerdown", (event) => {
-  swipeStart = event.clientX;
-});
-viewerFrame.addEventListener("pointerup", (event) => {
-  const distance = event.clientX - (swipeStart ?? event.clientX);
-  swipeStart = undefined;
-  if (gallery.length > 1 && Math.abs(distance) > 40) show(current + (distance < 0 ? 1 : -1));
-});
-viewer.addEventListener("close", () => {
-  viewerImage.removeAttribute("src");
-  trigger?.focus({ preventScroll: true });
-});
-
-// Фото сортов: заменяем заглушку кнопкой с превью, если в манифесте есть снимки.
+// Фото сортов: каждая миниатюра в карточке открывает просмотр PhotoSwipe (vendor/photoswipe).
+// Снимки берутся из photos/manifest.js (собирается tools/build_photos.py).
+// Пока у сорта снимков нет, миниатюра — заглушка с иконкой культуры, а в просмотре
+// показывается слайд «Фото сорта появится позже».
+const PHOTOSWIPE = "./vendor/photoswipe/photoswipe.esm.min.js";
 const manifest = window.CATALOG_PHOTOS ?? {};
-for (const variety of document.querySelectorAll("[data-variety]")) {
-  const photos = manifest[variety.dataset.variety];
-  const placeholder = variety.querySelector(".variety-photo");
-  if (!photos?.length || !placeholder) continue;
+let loadPhotoSwipe;
 
-  const name = variety.querySelector(".variety-name").textContent.trim();
-  const items = photos.map((photo, index) => ({
-    ...photo,
-    alt: photo.caption || `${name}, фото ${index + 1}`,
-  }));
+const i18n = {
+  closeTitle: "Закрыть",
+  zoomTitle: "Увеличить",
+  arrowPrevTitle: "Предыдущее фото",
+  arrowNextTitle: "Следующее фото",
+  errorMsg: "Не удалось загрузить фото",
+  indexIndicatorSep: " из ",
+};
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
+}
+
+// Название сорта без номера вопроса режима согласования (кнопка .check-ref внутри заголовка).
+function varietyName(variety) {
+  const heading = variety.querySelector(".variety-name").cloneNode(true);
+  heading.querySelectorAll(".check-ref").forEach((ref) => ref.remove());
+  return heading.textContent.trim();
+}
+
+function placeholderSlide(name) {
+  return {
+    html: `<div class="photo-placeholder-slide">
+      <div class="photo-placeholder-art" aria-hidden="true"></div>
+      <p class="photo-placeholder-name">${escapeHtml(name)}</p>
+      <p class="photo-placeholder-note">Фото сорта появится позже</p>
+    </div>`,
+    caption: "",
+  };
+}
+
+async function openViewer(slides, name, button, cropIcon) {
+  loadPhotoSwipe ??= import(PHOTOSWIPE).then((module) => module.default);
+  const PhotoSwipe = await loadPhotoSwipe;
+  const hasPhotos = slides.some((slide) => slide.src);
+
+  const pswp = new PhotoSwipe({
+    ...i18n,
+    dataSource: slides,
+    index: 0,
+    bgOpacity: 0.92,
+    showHideAnimationType: hasPhotos ? "zoom" : "fade",
+    mainClass: hasPhotos ? "" : "pswp--placeholder",
+  });
+
+  // Анимация «зум от миниатюры» и размытое превью, пока грузится большой снимок.
+  const thumb = button.querySelector("img");
+  pswp.addFilter("thumbEl", (thumbEl, data, index) => (index === 0 && thumb ? thumb : thumbEl));
+  pswp.addFilter("placeholderSrc", (src, slide) => slide.data.thumb ?? src);
+
+  pswp.on("uiRegister", () => {
+    pswp.ui.registerElement({
+      name: "variety-caption",
+      order: 9,
+      isButton: false,
+      appendTo: "root",
+      onInit: (element) => {
+        const update = () => {
+          const caption = pswp.currSlide?.data.caption;
+          element.replaceChildren();
+          const title = document.createElement("strong");
+          title.textContent = name;
+          element.append(title);
+          if (caption) element.append(` — ${caption}`);
+        };
+        pswp.on("change", update);
+        update();
+      },
+    });
+  });
+
+  // Иконка культуры для слайда-заглушки берётся из CSS-переменной раздела.
+  pswp.on("firstUpdate", () => pswp.element.style.setProperty("--crop-icon", cropIcon));
+  pswp.init();
+}
+
+for (const variety of document.querySelectorAll("[data-variety]")) {
+  const placeholder = variety.querySelector(".variety-photo");
+  if (!placeholder) continue;
+
+  const name = varietyName(variety);
+  const photos = manifest[variety.dataset.variety] ?? [];
+  const slides = photos.length
+    ? photos.map((photo, index) => ({
+      src: photo.full,
+      width: photo.w,
+      height: photo.h,
+      thumb: photo.thumb,
+      alt: photo.caption || `${name}, фото ${index + 1}`,
+      caption: photo.caption ?? "",
+    }))
+    : [placeholderSlide(name)];
 
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "variety-photo has-photo";
-  button.setAttribute("aria-label", `Фото сорта ${name}${items.length > 1 ? `, ${items.length} шт.` : ""}`);
+  button.className = "variety-photo";
+  button.setAttribute("aria-label", photos.length
+    ? `Фото сорта ${name}${photos.length > 1 ? `, ${photos.length} шт.` : ""}`
+    : `Фото сорта ${name}: пока нет`);
 
-  const thumb = document.createElement("img");
-  thumb.src = items[0].thumb;
-  thumb.alt = "";
-  thumb.width = 96;
-  thumb.height = 72;
-  thumb.loading = "lazy";
-  thumb.decoding = "async";
-  button.append(thumb);
-
-  if (items.length > 1) {
-    const count = document.createElement("span");
-    count.className = "variety-photo-count";
-    count.textContent = `+${items.length - 1}`;
-    button.append(count);
+  if (photos.length) {
+    button.classList.add("has-photo");
+    const img = document.createElement("img");
+    img.src = photos[0].thumb;
+    img.alt = "";
+    img.width = 480;
+    img.height = 360;
+    img.loading = "lazy";
+    img.decoding = "async";
+    button.append(img);
+    if (photos.length > 1) {
+      const count = document.createElement("span");
+      count.className = "variety-photo-count";
+      count.textContent = `+${photos.length - 1}`;
+      button.append(count);
+    }
+  } else {
+    const label = document.createElement("span");
+    label.className = "variety-photo-label";
+    label.textContent = "Фото";
+    button.append(label);
   }
 
-  button.addEventListener("click", () => open(items, name, button));
+  button.addEventListener("click", () => {
+    const cropIcon = getComputedStyle(button).getPropertyValue("--crop-icon");
+    openViewer(slides, name, button, cropIcon);
+  });
   placeholder.replaceWith(button);
 }

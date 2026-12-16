@@ -46,7 +46,6 @@
 
 * { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, figure { margin: 0; }
-html:has(.photo-viewer[open]) { overflow: hidden; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .12em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -188,89 +187,6 @@ p { text-wrap: pretty; }
 .category-nav + .category { margin-top: var(--space-10); }
 .category > h2 { margin-bottom: var(--space-4); }
 
-.photo-viewer {
-  width: min(44rem, calc(100% - 2rem));
-  max-height: calc(100dvh - 2rem);
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-md);
-  background: var(--paper);
-  color: var(--ink);
-}
-.photo-viewer::backdrop { background: #171e1bcc; }
-.photo-viewer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .4rem .75rem;
-  font-weight: 700;
-}
-.photo-viewer-close {
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: var(--sage);
-  color: var(--pine);
-  font: 1.5rem/1 var(--sans);
-  cursor: pointer;
-}
-.photo-viewer-close:focus-visible { outline-offset: -3px; }
-.photo-viewer-counter { margin-inline-start: auto; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
-.photo-viewer-frame {
-  position: relative;
-  overflow: hidden;
-  max-height: calc(100dvh - 8rem);
-  margin-inline: auto;
-  background: var(--sage);
-  touch-action: pan-y;
-}
-.photo-viewer-frame::before {
-  content: "";
-  position: absolute;
-  inset: -1rem;
-  background: var(--thumb) center / cover;
-  filter: blur(12px);
-  opacity: 0;
-  transition: opacity .2s;
-}
-.photo-viewer-frame.is-loading::before { opacity: 1; }
-.photo-viewer-image {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-height: calc(100dvh - 8rem);
-  object-fit: contain;
-  transition: opacity .2s;
-}
-.photo-viewer-frame.is-loading .photo-viewer-image { opacity: 0; }
-.photo-viewer-nav {
-  position: absolute;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #fbf9f2e6;
-  color: var(--pine);
-  font: 700 1.7rem/1 var(--sans);
-  transform: translateY(-50%);
-  cursor: pointer;
-}
-.photo-viewer-prev { left: .5rem; }
-.photo-viewer-next { right: .5rem; }
-.photo-viewer-nav:hover { background: var(--paper); }
-.photo-viewer.is-single .photo-viewer-nav { display: none; }
-.photo-viewer-caption { padding: .5rem .75rem; color: var(--muted); font-size: .875rem; }
-@media (prefers-reduced-motion: reduce) {
-  .photo-viewer-frame::before, .photo-viewer-image { transition: none; }
-}
 
 /* Карточка сорта читается сверху вниз:
    шапка (фото, название, Госреестр, цена) → описание → партии → характеристики.
@@ -881,3 +797,44 @@ mark { color: var(--ink); }
 .review mark.check:target { outline: 2px solid var(--ochre); outline-offset: 2px; }
 
 
+
+/* Просмотр фото (PhotoSwipe): фон в цвет текста, подпись с названием сорта,
+   слайд-заглушка, пока снимков сорта нет. */
+.pswp { --pswp-bg: var(--ink); --pswp-placeholder-bg: var(--sage); }
+.pswp__variety-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #202b25b3);
+  color: var(--paper);
+  font-size: .875rem;
+  text-align: center;
+  pointer-events: none;
+}
+.pswp--placeholder .pswp__variety-caption { display: none; }
+.photo-placeholder-slide {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  width: min(32rem, calc(100% - 2rem));
+  min-height: 18rem;
+  margin: auto;
+  position: absolute;
+  inset: 0;
+  height: fit-content;
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--r-lg);
+  background: var(--sage);
+  color: var(--ink);
+  text-align: center;
+}
+.photo-placeholder-art {
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: var(--space-2);
+  background: var(--crop-icon) center / contain no-repeat;
+}
+.photo-placeholder-name { font: 400 1.5rem/1.15 var(--display); }
+.photo-placeholder-note { color: var(--muted); font-size: .9375rem; }
