@@ -288,7 +288,7 @@ p { text-wrap: pretty; }
 .variety + .crop-heading { margin-top: var(--space-3); }
 
 .variety {
-  --photo: 6rem;
+  --photo: 12rem;
   display: grid;
   grid-template-columns: var(--photo) minmax(0, 1fr) auto;
   column-gap: var(--space-4);
@@ -305,36 +305,52 @@ p { text-wrap: pretty; }
 .offers { grid-column: 2 / -1; }
 .facts { grid-column: 1 / -1; }
 
-/* Фото: заглушка с иконкой культуры; photos.js заменяет её кнопкой с превью */
+/* Фото сорта: горизонтальное 4:3, крупное — витрина сорта, а не значок.
+   Пока снимков нет, стоит заглушка с иконкой культуры; photos.js делает её кнопкой просмотра. */
 .variety-photo {
   position: relative;
-  display: block;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-1);
   width: var(--photo);
   aspect-ratio: 4 / 3;
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: var(--r-sm);
-  background: var(--sage) var(--crop-icon) no-repeat center / 1.75rem;
+  border-radius: var(--r-md);
+  background: var(--sage);
+  color: var(--muted);
+  font: inherit;
 }
+.variety-photo::before {
+  content: "";
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--crop-icon) center / contain no-repeat;
+}
+.variety-photo-label { font-size: .75rem; line-height: 1; }
 #grain { --crop-icon: var(--icon-grain); }
 #flax { --crop-icon: var(--icon-flax); }
 #grasses { --crop-icon: var(--icon-grass); }
 #potatoes { --crop-icon: var(--icon-potato); }
-button.variety-photo { cursor: zoom-in; }
-button.variety-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-button.variety-photo:hover img { opacity: .88; }
+button.variety-photo { cursor: zoom-in; transition: background-color .15s; }
+button.variety-photo:hover { background: color-mix(in srgb, var(--sage) 80%, var(--pine)); }
+button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
+.variety-photo.has-photo::before { display: none; }
+.variety-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+button.variety-photo:hover img { opacity: .9; }
 .variety-photo-count {
   position: absolute;
-  right: .25rem;
-  bottom: .25rem;
-  padding: 0 .3rem;
+  right: .375rem;
+  bottom: .375rem;
+  padding: 0 .35rem;
   border-radius: var(--r-sm);
   background: var(--pine);
   color: var(--paper);
   font-size: .75rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .variety-name {
@@ -730,12 +746,16 @@ button.variety-photo:hover img { opacity: .88; }
   border-top: 1px solid #fbf9f233;
 }
 
+@media (max-width: 64rem) {
+  .variety { --photo: 10rem; }
+}
+
 @media (max-width: 43rem) {
   :root { --card-pad: 1rem; }
   .catalog-header { padding-bottom: var(--space-4); }
   .category { margin-top: var(--space-12); }
   .category-nav + .category { margin-top: var(--space-8); }
-  .variety { --photo: 4.5rem; grid-template-columns: var(--photo) minmax(0, 1fr); column-gap: var(--space-3); }
+  .variety { --photo: 6rem; grid-template-columns: var(--photo) minmax(0, 1fr); column-gap: var(--space-3); }
   .variety-photo { grid-row: 1 / span 2; }
   .variety-price { grid-column: 2; grid-row: 2; justify-self: start; margin-top: var(--space-2); }
   .variety-description, .offers { grid-column: 1 / -1; }

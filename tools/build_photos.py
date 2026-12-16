@@ -7,7 +7,7 @@
     business-proposal/photos/<slug>/captions.txt   (необязательно: «01.jpg: Подпись»)
 
 <slug> совпадает с атрибутом data-variety у карточки сорта в index.html.
-Скрипт пишет в photos/<slug>/ файлы <имя>-thumb.webp (превью 192×144) и <имя>.webp
+Скрипт пишет в photos/<slug>/ файлы <имя>-thumb.webp (превью 480×360) и <имя>.webp
 (до 1600 px по длинной стороне), а также photos/manifest.js. EXIF, в том числе
 координаты съёмки, в результат не попадает.
 
@@ -30,7 +30,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-THUMB_SIZE = (192, 144)
+THUMB_SIZE = (480, 360)
 THUMB_QUALITY = 70
 FULL_LONG_SIDE = 1600
 FULL_QUALITY = 82
