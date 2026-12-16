@@ -7,6 +7,14 @@
   --ochre: #bd8736;
   --muted: #4c5c51;
   --rule: #ccd8cc;
+  --sand: #f0d59f;
+  --sand-soft: #f6e7c8;
+  --rust: #8a4b12;
+  --role-buyer: #d3e1cd;
+  --role-both: #8fae98;
+  --marker: #ffe45c;
+  --marker-soft: #fff6c4;
+  --marker-line: #e8cf55;
   --display: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Tahoma, sans-serif;
   --space-1: .25rem;
@@ -117,9 +125,9 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--pine) #f0d59f;
+  scrollbar-color: var(--pine) var(--sand);
   border-radius: .7rem;
-  background: #f0d59f;
+  background: var(--sand);
 }
 .category-nav a {
   display: flex;
@@ -377,7 +385,7 @@ button.variety-photo:hover img { opacity: .88; }
 }
 .variety-facts > span { display: inline-block; max-width: 100%; }
 .variety-facts > span:not(:last-child)::after { content: "·"; margin-inline: .45em; color: var(--muted); font-weight: 700; }
-.fact-warn { color: #8a4b12; }
+.fact-warn { color: var(--rust); }
 .facts-source { color: var(--muted); font-style: italic; }
 
 .deal { margin-block: 0 var(--space-8); }
@@ -388,7 +396,7 @@ button.variety-photo:hover img { opacity: .88; }
   padding: var(--space-3) var(--space-4);
   border-left: 4px solid var(--ochre);
   border-radius: 0 .4rem .4rem 0;
-  background: #f6e7c8;
+  background: var(--sand-soft);
 }
 .deal-steps {
   --dot: 2.25rem;
@@ -451,7 +459,8 @@ button.variety-photo:hover img { opacity: .88; }
   text-transform: uppercase;
   letter-spacing: .06em;
 }
-.deal-actor-buyer { background: #f0d59f; color: var(--ink); }
+.deal-actor-buyer { background: var(--role-buyer); color: var(--pine); }
+.deal-actor-both { background: var(--role-both); color: var(--ink); }
 .deal-actor-seller { background: var(--pine); color: var(--paper); }
 .deal-days {
   justify-self: start;
@@ -502,9 +511,9 @@ button.variety-photo:hover img { opacity: .88; }
 }
 .timeline-bar li:first-child::before { border-radius: .45rem .2rem .2rem .45rem; }
 .timeline-bar li:last-child::before { border-radius: .2rem .45rem .45rem .2rem; }
-.timeline-buyer::before { background: #f0d59f !important; }
+.timeline-buyer::before { background: var(--role-buyer) !important; }
 .timeline-seller::before { background: var(--pine) !important; }
-.timeline-both::before { background: var(--ochre) !important; }
+.timeline-both::before { background: var(--role-both) !important; }
 .timeline-step {
   display: inline-grid;
   place-items: center;
@@ -517,6 +526,18 @@ button.variety-photo:hover img { opacity: .88; }
   font-weight: 700;
 }
 .timeline-days { color: var(--muted); white-space: nowrap; }
+.timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .75rem;
+}
+.timeline-legend li { display: flex; align-items: center; gap: .35rem; }
+.timeline-legend li::before { content: ""; width: .9rem; height: .55rem; border-radius: .15rem; }
 .timeline-total { max-width: 60rem; margin-top: var(--space-3); font-size: .875rem; }
 
 .deal-prep {
@@ -571,8 +592,8 @@ button.variety-photo:hover img { opacity: .88; }
   margin-top: var(--space-1);
   padding: .1rem .5rem;
   border-radius: 1rem;
-  background: #f0d59f;
-  color: var(--ink);
+  background: var(--sage);
+  color: var(--pine);
   font-size: .75rem;
   font-weight: 700;
 }
@@ -672,7 +693,7 @@ mark { color: var(--ink); }
 .review mark.check, .check-sample {
   padding: 0 .15em;
   border-radius: .15em;
-  background: #ffe45c;
+  background: var(--marker);
   color: var(--ink);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -688,13 +709,13 @@ mark { color: var(--ink); }
   border: 0;
   border-radius: 1rem;
   background: var(--ink);
-  color: #ffe45c;
+  color: var(--marker);
   font: 700 .68rem/1 var(--sans);
   vertical-align: .35em;
   cursor: help;
 }
 .check-ref::before { content: ""; position: absolute; inset: -.6rem; }
-.check-ref:hover, .check-ref[aria-expanded="true"] { background: #ffe45c; color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.check-ref:hover, .check-ref[aria-expanded="true"] { background: var(--marker); color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .check-tip {
   position: fixed;
   z-index: 4;
@@ -703,7 +724,7 @@ mark { color: var(--ink); }
   width: max-content;
   max-width: min(22rem, calc(100vw - 1rem));
   padding: .6rem .8rem;
-  border-left: 4px solid #ffe45c;
+  border-left: 4px solid var(--marker);
   border-radius: .3rem;
   background: var(--ink);
   color: var(--paper);
@@ -711,7 +732,7 @@ mark { color: var(--ink); }
   line-height: 1.45;
   box-shadow: 0 .3rem .9rem #202b2540;
 }
-.check-tip strong { color: #ffe45c; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.check-tip strong { color: var(--marker); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
 .check-tip[hidden] { display: none; }
 .review-banner {
   display: flex;
@@ -720,16 +741,16 @@ mark { color: var(--ink); }
   align-items: baseline;
   gap: var(--space-1) var(--space-4);
   padding: var(--space-2) var(--gutter);
-  background: #fff3b0;
-  border-bottom: 1px solid #e5c94a;
+  background: var(--marker-soft);
+  border-bottom: 1px solid var(--marker-line);
   font-size: .875rem;
 }
 .review-banner a { font-weight: 700; }
 .questions { margin-block: 0 var(--space-8); }
 .questions > p { margin-top: var(--space-2); color: var(--muted); font-size: .875rem; }
 .questions-list { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding-inline-start: 1.6rem; }
-.questions-list li { padding: var(--space-3) var(--space-4); border-left: 4px solid #ffe45c; background: #fffbe0; }
-.questions-list li::marker { font-weight: 700; }
+.questions-list li { padding: var(--space-3) var(--space-4); border-left: 4px solid var(--marker); border-bottom: 1px solid var(--rule); }
+.questions-list li::marker { color: var(--ink); font-weight: 700; }
 .questions-list li:target { outline: 2px solid var(--ochre); }
 .questions-list a { display: inline-block; margin-top: var(--space-1); color: var(--pine); font-size: .85rem; }
 .review mark.check:target { outline: 2px solid var(--ochre); outline-offset: 2px; }
