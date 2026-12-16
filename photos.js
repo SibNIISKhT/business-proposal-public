@@ -78,7 +78,7 @@ for (const variety of document.querySelectorAll("[data-variety]")) {
   const placeholder = variety.querySelector(".variety-photo");
   if (!photos?.length || !placeholder) continue;
 
-  const name = variety.querySelector(".identity :is(h3, h4)").textContent.trim();
+  const name = variety.querySelector(".variety-name").textContent.trim();
   const items = photos.map((photo, index) => ({
     ...photo,
     alt: photo.caption || `${name}, фото ${index + 1}`,

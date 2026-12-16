@@ -31,6 +31,13 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --card-pad: 1.25rem;
+  --r-sm: .375rem;
+  --r-md: .625rem;
+  --r-lg: 1rem;
   --gutter: clamp(1rem, 5vw, 5rem);
   font: 1rem/1.55 var(--sans);
   color: var(--ink);
@@ -43,7 +50,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .12em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-[id] { scroll-margin-top: 1.25rem; }
+html { scroll-padding-top: 4.75rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -113,21 +120,30 @@ h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing
 }
 .terms-contact { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
 .terms-contact li::before { border-color: var(--pine); }
-.catalog { padding-block: var(--space-4) var(--space-8); }
+.catalog { padding-block: var(--space-6) var(--space-8); }
 
+/* Меню групп: прилипает к верху, лежит поверх карточек полупрозрачной панелью */
 .category-nav {
   position: sticky;
-  inset-block-start: 0;
+  inset-block-start: var(--space-2);
   z-index: 2;
   display: flex;
-  gap: var(--space-2);
-  padding: var(--space-2);
+  gap: var(--space-1);
+  padding: var(--space-1);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--pine) var(--sand);
-  border-radius: .7rem;
-  background: var(--sand);
+  scrollbar-width: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 .6rem 1.4rem -1rem #202b2566;
+}
+.category-nav::-webkit-scrollbar { display: none; }
+.category-nav.has-more {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
 }
 .category-nav a {
   display: flex;
@@ -136,11 +152,10 @@ h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing
   justify-content: center;
   min-height: 2.75rem;
   padding: var(--space-1) var(--space-3);
-  border-radius: .4rem;
-  background: var(--paper);
+  border-radius: var(--r-md);
   color: var(--pine);
   font-weight: 700;
-  font-size: .9rem;
+  font-size: .875rem;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -154,30 +169,22 @@ h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing
   -webkit-mask: var(--nav-icon) center / contain no-repeat;
   mask: var(--nav-icon) center / contain no-repeat;
 }
-.category-nav a:is([href="#winter"], [href="#grain"]) { --nav-icon: var(--icon-grain); }
+.category-nav a[href="#grain"] { --nav-icon: var(--icon-grain); }
 .category-nav a[href="#flax"] { --nav-icon: var(--icon-flax); }
 .category-nav a[href="#grasses"] { --nav-icon: var(--icon-grass); }
 .category-nav a[href="#potatoes"] { --nav-icon: var(--icon-potato); }
 .category-nav a:hover { background: var(--sage); }
 .category-nav a[aria-current="location"] { background: var(--pine); color: var(--paper); }
 .category-nav a:focus-visible { outline-offset: -4px; }
-.category {
-  margin-top: var(--space-8);
-  scroll-margin-top: 5.5rem;
+@media (min-width: 64rem) {
+  .category-nav a { flex: 1 1 0; }
 }
-.category-header {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-4);
-}
-.category-intro {
-  display: grid;
-  gap: var(--space-1);
-  min-width: 0;
-  max-width: 45rem;
-}
+
+/* Ритм: раздел → культура → карточки. Чем выше уровень, тем больше воздуха перед ним. */
+.category { margin-top: var(--space-16); }
+.category-nav + .category { margin-top: var(--space-10); }
+.category > h2 { margin-bottom: var(--space-4); }
+
 .photo-viewer {
   width: min(44rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -262,187 +269,179 @@ h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing
   .photo-viewer-frame::before, .photo-viewer-image { transition: none; }
 }
 
-button.variety-photo {
-  position: relative;
-  display: block;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  background: var(--sage);
-  cursor: zoom-in;
-}
-button.variety-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-button.variety-photo:hover img { opacity: .88; }
-.variety-photo-count {
-  position: absolute;
-  right: .2rem;
-  bottom: .2rem;
-  padding: 0 .3rem;
-  border-radius: .2rem;
-  background: var(--pine);
-  color: var(--paper);
-  font-size: .65rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-.variety {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem);
-  column-gap: var(--space-6);
-  padding-inline: var(--space-4);
-}
-.price { text-align: right; }
-/* Bento: каждый сорт — отдельная карточка, внутри неё плитки характеристик */
-.varieties { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
-.variety {
-  align-items: start;
-  row-gap: var(--space-3);
-  padding-block: var(--space-4);
-  border: 1px solid var(--card-line);
-  border-radius: .9rem;
-  background: var(--card);
-}
-.identity { grid-column: 1; display: flow-root; }
-
-.variety-photo {
-  float: left;
-  margin: .1rem var(--space-3) var(--space-1) 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: .15rem;
-  width: 4.5rem;
-  aspect-ratio: 4 / 3;
-  border-radius: .35rem;
-  background: var(--sage) var(--crop-icon) no-repeat center .35rem / 1.5rem;
-  color: var(--muted);
-  font-size: .58rem;
-  line-height: 1.1;
-  text-align: center;
-}
-.variety-photo span { padding: 1.55rem .2rem 0; }
-:is(#winter, #grain) { --crop-icon: var(--icon-grain); }
-#flax { --crop-icon: var(--icon-flax); }
-#grasses { --crop-icon: var(--icon-grass); }
-#potatoes { --crop-icon: var(--icon-potato); }
+/* Карточка сорта читается сверху вниз:
+   шапка (фото, название, Госреестр, цена) → описание → партии → характеристики.
+   Сильнее всего выделены название (антиква) и цена (жирный sans). */
+.varieties { display: grid; gap: var(--space-4); }
 .crop-heading {
-  padding-inline: calc(var(--space-4) + 1px);
+  margin-bottom: calc(-1 * var(--space-2));
+  padding-inline: calc(var(--card-pad) + 1px);
   color: var(--pine);
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.variety + .crop-heading { margin-top: var(--space-4); }
-/* Иерархия: раздел (h2, антиква) → культура (подпись капителью) → сорт (антиква крупно) → плитки (sans) */
-.identity :is(h3, h4) {
-  padding-top: .1rem;
+.variety + .crop-heading { margin-top: var(--space-3); }
+
+.variety {
+  --photo: 6rem;
+  display: grid;
+  grid-template-columns: var(--photo) minmax(0, 1fr) auto;
+  column-gap: var(--space-4);
+  align-items: start;
+  padding: var(--card-pad);
+  border: 1px solid var(--card-line);
+  border-radius: var(--r-lg);
+  background: var(--card);
+}
+.variety-photo { grid-column: 1; grid-row: 1 / span 3; }
+.variety-head { grid-column: 2; grid-row: 1; min-width: 0; }
+.variety-price { grid-column: 3; grid-row: 1; }
+.variety-description { grid-column: 2 / -1; }
+.offers { grid-column: 2 / -1; }
+.facts { grid-column: 1 / -1; }
+
+/* Фото: заглушка с иконкой культуры; photos.js заменяет её кнопкой с превью */
+.variety-photo {
+  position: relative;
+  display: block;
+  width: var(--photo);
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--sage) var(--crop-icon) no-repeat center / 1.75rem;
+}
+#grain { --crop-icon: var(--icon-grain); }
+#flax { --crop-icon: var(--icon-flax); }
+#grasses { --crop-icon: var(--icon-grass); }
+#potatoes { --crop-icon: var(--icon-potato); }
+button.variety-photo { cursor: zoom-in; }
+button.variety-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+button.variety-photo:hover img { opacity: .88; }
+.variety-photo-count {
+  position: absolute;
+  right: .25rem;
+  bottom: .25rem;
+  padding: 0 .3rem;
+  border-radius: var(--r-sm);
+  background: var(--pine);
+  color: var(--paper);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.variety-name {
   color: var(--ink);
-  font: 400 1.45rem/1.15 var(--display);
+  font: 400 1.5rem/1.15 var(--display);
   letter-spacing: -.01em;
 }
-/* Партии — отдельная плитка; подписи стоят прямо над значениями */
-.lots {
-  grid-column: 2;
-  display: grid;
-  list-style: none;
-  margin: 0;
-  padding: .55rem .8rem;
-  min-width: 0;
-  border-radius: .55rem;
-  background: var(--tile);
-}
-.lot + .lot { margin-top: .45rem; padding-top: .45rem; border-top: 1px solid var(--card-line); }
-.field { display: block; margin-bottom: .15rem; color: var(--muted); font-size: .72rem; line-height: 1.25; }
-.lot {
-  display: grid;
-  grid-template-columns: minmax(4.5rem, 1fr) minmax(5rem, 1fr) minmax(5.5rem, 1.1fr) auto;
-  gap: var(--space-2);
-  align-items: end;
+.variety-registry { margin-top: var(--space-1); color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+.variety-price {
+  justify-self: end;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.15;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.variety-price strong { color: var(--pine); font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+.variety-description { max-width: 65ch; margin-top: var(--space-2); color: var(--muted); font-size: .9375rem; }
+
+/* Партии: строки без подписей полей — значения говорят сами за себя */
+.offers {
+  display: grid;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--card-line);
+}
+.offer {
+  display: grid;
+  grid-template-columns: 3.75rem 9.5rem minmax(0, 1fr) auto;
+  grid-template-areas: "code harvest volume price";
+  align-items: center;
+  column-gap: var(--space-4);
+  padding-block: var(--space-2);
+  color: var(--muted);
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.offer + .offer { border-top: 1px solid var(--card-line); }
+.offer:last-child { padding-bottom: 0; }
+.offer .generation-code { grid-area: code; }
+.offer-harvest { grid-area: harvest; }
+.offer-volume { grid-area: volume; }
+.offer-volume b { color: var(--ink); font-weight: 600; }
+.offer-price { grid-area: price; justify-self: end; white-space: nowrap; }
+.offer-price b { color: var(--ink); font-size: 1rem; font-weight: 700; }
+.offer-kind { grid-column: 1 / span 2; grid-row: 1; color: var(--ink); font-weight: 600; }
+
 .generation-code {
-  padding: 0 .35rem;
-  min-height: 1.5rem;
+  position: relative;
+  justify-self: start;
+  padding: .1rem .45rem;
   border: 0;
-  border-radius: .2rem;
-  background: var(--sage);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--rule);
   color: var(--pine);
   font: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.3;
   text-decoration: underline dotted;
   text-underline-offset: .16em;
   cursor: pointer;
 }
+.generation-code::after { content: ""; position: absolute; inset: -.5rem -.3rem; }
+.generation-code:hover { background: var(--sage); }
 .generation-tip {
   position: fixed;
   z-index: 2;
   width: max-content;
   max-width: min(17rem, calc(100vw - 1.5rem));
   padding: .5rem .7rem;
-  border-radius: .25rem;
+  border-radius: var(--r-sm);
   background: var(--pine);
   color: var(--paper);
   font-size: .875rem;
   line-height: 1.4;
   box-shadow: 0 .2rem .6rem #202b2530;
 }
-.price { white-space: nowrap; }
-.price strong { font-size: 1.07rem; }
-.unit { color: var(--muted); font-size: .84rem; }
-.variety-description { margin-top: var(--space-1); color: var(--muted); font-size: .875rem; }
-/* Характеристики: одинаковые плитки «подпись → значение»; ✓ — сильная сторона, ! — внимание */
+
+/* Характеристики: плитки «подпись → значение». Жирным только числа;
+   качественные значения («Устойчив к → раку») — обычным начертанием, без значков и цвета. */
 .facts {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0;
+  margin: var(--space-4) 0 0;
 }
 .fact {
+  flex: 1 1 9rem;
   min-width: 0;
-  padding: .5rem .7rem .55rem;
-  border-radius: .55rem;
+  padding: .55rem .75rem .6rem;
+  border-radius: var(--r-md);
   background: var(--tile);
 }
-.fact-wide { grid-column: span 2; }
-.fact dt { color: var(--muted); font-size: .72rem; line-height: 1.25; }
-.fact dd {
-  position: relative;
-  margin: .2rem 0 0;
-  color: var(--ink);
-  font-size: .875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-}
-.fact dd small { display: block; margin-top: .1rem; color: var(--muted); font-size: .72rem; font-weight: 400; }
+.fact-wide { flex: 2 1 18rem; }
+.fact dt { color: var(--muted); font-size: .75rem; line-height: 1.3; }
+.fact dd { margin: .2rem 0 0; color: var(--ink); font-size: .9375rem; line-height: 1.35; }
+.fact-num dd { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fact dd small { display: block; margin-top: .1rem; color: var(--muted); font-size: .75rem; font-weight: 400; }
 .fact-score dd small { display: inline; }
 .fact-score dd::after {
   content: "";
   display: block;
-  max-width: 8rem;
   height: .25rem;
-  margin-top: .35rem;
+  margin-top: .4rem;
   border-radius: 1rem;
   background: linear-gradient(90deg, var(--pine) calc(var(--score) * 100%), var(--rule) 0);
 }
-:is(.fact-good, .fact-warn) dd { padding-inline-start: 1.25rem; }
-:is(.fact-good, .fact-warn) dd::before {
-  position: absolute;
-  inset-inline-start: 0;
-  top: .17rem;
-  display: grid;
-  place-items: center;
-  width: .9rem;
-  height: .9rem;
-  border-radius: 50%;
-  font-size: .6rem;
-  font-weight: 800;
-  line-height: 1;
-}
-.fact-good dd::before { content: "✓"; background: var(--pine); color: var(--paper); }
-.fact-warn dd::before { content: "!"; border: 1.5px solid var(--rust); color: var(--rust); }
-.fact-registry.is-outside dd small { color: var(--rust); }
 
 .deal { margin-block: 0 var(--space-8); }
 .deal-lead { max-width: 60ch; margin-top: var(--space-3); color: var(--muted); }
@@ -719,28 +718,24 @@ button.variety-photo:hover img { opacity: .88; }
   gap: var(--space-1);
 }
 
-@media (max-width: 58rem) {
-  .variety { grid-template-columns: minmax(0, 1fr); padding: var(--space-3); border-radius: .8rem; }
-  .crop-heading { padding-inline: var(--space-1); }
-  .identity :is(h3, h4) { font-size: 1.3rem; }
-  .facts { grid-column: 1; order: 1; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
-  .fact-wide { grid-column: 1 / -1; }
-  .lots { grid-column: 1; order: 2; }
-}
-
 @media (max-width: 43rem) {
+  :root { --card-pad: 1rem; }
   .catalog-header { padding-bottom: var(--space-4); }
-  .category { margin-top: var(--space-6); }
-  .category-nav + .category { margin-top: var(--space-4); }
+  .category { margin-top: var(--space-12); }
+  .category-nav + .category { margin-top: var(--space-8); }
+  .variety { --photo: 4.5rem; grid-template-columns: var(--photo) minmax(0, 1fr); column-gap: var(--space-3); }
+  .variety-photo { grid-row: 1 / span 2; }
+  .variety-price { grid-column: 2; grid-row: 2; justify-self: start; margin-top: var(--space-2); }
+  .variety-description, .offers { grid-column: 1 / -1; }
+  .variety-name { font-size: 1.3rem; }
+  .variety-price strong { font-size: 1.25rem; }
+  .offer {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    grid-template-areas: "code harvest price" "code volume price";
+    column-gap: var(--space-3);
+  }
+  .offer:has(.offer-kind) .offer-volume { grid-column: 1 / span 2; }
   .contact { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 25rem) {
-  .catalog { padding-top: var(--space-3); }
-  .category-nav a { padding-inline: var(--space-3); }
-  .lot { grid-template-columns: minmax(4rem, 1fr) minmax(4rem, 1fr) minmax(4.2rem, 1fr) auto; gap: var(--space-1); font-size: .84rem; }
-  .field { font-size: .65rem; }
-  .price strong { font-size: .97rem; }
-  .unit { font-size: .72rem; }
 }
 
 /* Режим согласования: <html class="review">. Перед публикацией убрать класс. */
@@ -836,6 +831,4 @@ mark { color: var(--ink); }
 .questions-list a { display: inline-block; color: var(--pine); font-size: .85rem; }
 .review mark.check:target { outline: 2px solid var(--ochre); outline-offset: 2px; }
 
-/* Якоря не прячутся под закреплённой навигацией по группам. */
-.category :is(mark, article)[id] { scroll-margin-top: 5rem; }
 
