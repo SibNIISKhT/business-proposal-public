@@ -453,6 +453,72 @@ button.variety-photo:hover img { opacity: .88; }
 }
 .deal-actor-buyer { background: #f0d59f; color: var(--ink); }
 .deal-actor-seller { background: var(--pine); color: var(--paper); }
+.deal-days {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin-block: .1rem .15rem;
+  padding: .05rem .45rem;
+  border: 1px solid var(--ochre);
+  border-radius: .3rem;
+  color: var(--ink) !important;
+  font-size: .8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.deal-days::before {
+  content: "";
+  width: .7rem;
+  height: .7rem;
+  border: 1.5px solid var(--ochre);
+  border-radius: 50%;
+  background: linear-gradient(var(--ochre), var(--ochre)) 50% 25% / 1.5px 35% no-repeat,
+              linear-gradient(var(--ochre), var(--ochre)) 70% 50% / 30% 1.5px no-repeat;
+}
+
+.deal-timeline { margin-top: var(--space-6); }
+.deal-timeline figcaption { font-weight: 700; }
+.timeline-bar {
+  display: flex;
+  gap: 2px;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline-bar li {
+  flex: var(--days) 1 0;
+  min-width: 2.6rem;
+  display: grid;
+  gap: .2rem;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.timeline-bar li::before {
+  content: "";
+  height: .9rem;
+  border-radius: .2rem;
+  background: var(--sage);
+}
+.timeline-bar li:first-child::before { border-radius: .45rem .2rem .2rem .45rem; }
+.timeline-bar li:last-child::before { border-radius: .2rem .45rem .45rem .2rem; }
+.timeline-buyer::before { background: #f0d59f !important; }
+.timeline-seller::before { background: var(--pine) !important; }
+.timeline-both::before { background: var(--ochre) !important; }
+.timeline-step {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--pine);
+  color: var(--paper);
+  font-size: .68rem;
+  font-weight: 700;
+}
+.timeline-days { color: var(--muted); white-space: nowrap; }
+.timeline-total { max-width: 60rem; margin-top: var(--space-3); font-size: .875rem; }
+
 .deal-prep {
   margin-top: var(--space-6);
   padding: var(--space-4);
