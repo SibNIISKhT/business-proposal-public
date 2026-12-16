@@ -8,7 +8,7 @@
   <title>Каталог семян и картофеля — СибНИИСХиТ</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css?v=5.4.4">
-  <link rel="stylesheet" href="styles.css?v=2026-12-18n">
+  <link rel="stylesheet" href="styles.css?v=2026-12-18o">
 </head>
 <body id="top">
   <a class="skip" href="#assortment">К ассортименту</a>
@@ -22,7 +22,7 @@
         <p class="eyebrow">СибНИИСХиТ&nbsp;— филиал СФНЦА РАН&nbsp;· Томск</p>
         <nav class="header-links" aria-label="Покупка">
           <a href="#deal">Как купить</a>
-          <a href="#contact">Оставить заявку</a>
+          <a href="#contact" data-open-cart>Оставить заявку</a>
         </nav>
       </div>
       <h1 id="title">Каталог семян и картофеля</h1>
@@ -740,7 +740,7 @@
     <address>
       <strong>Алла Александровна Шулейко</strong>
       <span class="contact-role">Заведующий отделом коммерциализации</span>
-      <a class="contact-email" href="mailto:sale.tomsk@sfsca.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BF%D0%BE%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D1%83">Отправить заявку</a>
+      <a class="contact-email" data-open-cart href="mailto:sale.tomsk@sfsca.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BF%D0%BE%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D1%83">Отправить заявку</a>
       <dl class="contact-list">
         <dt>Почта отдела</dt>
         <dd><a href="mailto:sale.tomsk@sfsca.ru">sale.tomsk@sfsca.ru</a></dd>
@@ -762,15 +762,40 @@
     <p>Каждый пункт относится к месту на странице, выделенному жёлтым. Номер у выделения совпадает с номером вопроса.</p>
     <ol id="questions-list" class="questions-list"></ol>
   </section>
+  <button class="cart-fab" type="button" aria-haspopup="dialog" hidden>
+    <svg class="cart-fab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l1 3H7z"/><path d="M5 7h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9.5 11.5v5M14.5 11.5v5"/></svg>
+    <span class="cart-fab-label">Заявка</span>
+    <span class="cart-fab-count">0</span>
+    <span class="cart-fab-total"></span>
+  </button>
+  <dialog class="cart-panel" aria-labelledby="cart-title">
+    <div class="cart-sheet">
+      <header class="cart-head">
+        <h2 id="cart-title">Заявка</h2>
+        <button class="cart-close" type="button" aria-label="Закрыть заявку"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="cart-body">
+        <section class="cart-lots" aria-label="Партии в заявке">
+          <ul class="cart-items"></ul>
+          <p class="cart-empty">В&nbsp;заявке пока ничего нет. Выберите партии в&nbsp;ассортименте кнопкой «В&nbsp;заявку». <a href="#assortment">К&nbsp;ассортименту</a></p>
+          <div class="cart-summary">
+            <p class="cart-sum-line"><span>Итого с&nbsp;НДС</span> <b class="cart-total"></b></p>
+            <p class="cart-sum-note">Сумма предварительная: цену и&nbsp;наличие подтвердит отдел коммерциализации.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
   <div id="generation-tip" class="generation-tip" role="status" hidden></div>
   <div id="region-tip" class="generation-tip" role="status" hidden></div>
   <div id="check-tip" class="check-tip review-only" role="group" aria-label="Вопрос на согласование" hidden></div>
-  <script src="tooltip.js?v=2026-12-18n" defer></script>
-  <script src="generations.js?v=2026-12-18n" defer></script>
-  <script src="regions.js?v=2026-12-18n" defer></script>
-  <script src="catalog-navigation.js?v=2026-12-18n" defer></script>
-  <script src="photos/manifest.js?v=2026-12-18n" defer></script>
-  <script src="photos.js?v=2026-12-18n" defer></script>
-  <script src="review.js?v=2026-12-18n" defer></script>
+  <script src="tooltip.js?v=2026-12-18o" defer></script>
+  <script src="generations.js?v=2026-12-18o" defer></script>
+  <script src="regions.js?v=2026-12-18o" defer></script>
+  <script src="catalog-navigation.js?v=2026-12-18o" defer></script>
+  <script src="photos/manifest.js?v=2026-12-18o" defer></script>
+  <script src="photos.js?v=2026-12-18o" defer></script>
+  <script src="cart.js?v=2026-12-18o" defer></script>
+  <script src="review.js?v=2026-12-18o" defer></script>
 </body>
 </html>
