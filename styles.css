@@ -651,7 +651,7 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 /* ===== Заявка (cart.js) ===== */
 [hidden] { display: none !important; }
 
-/* Кнопка «В заявку» и степпер объёма внизу плитки партии */
+/* Кнопка «В заявку» и поле объёма внизу плитки партии */
 .lot-cart { align-self: stretch; margin-top: var(--space-3); }
 .lot-add {
   width: 100%;
@@ -672,34 +672,19 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 
 .qty {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
-  grid-template-areas: "minus field plus" "note note note";
-  align-items: center;
+  grid-template-areas: "field" "note";
   row-gap: var(--space-1);
   min-width: 0;
 }
-.qty-btn {
-  height: 2.5rem;
-  padding: 0;
-  border: 1px solid var(--rule);
-  background: var(--card);
-  color: var(--pine);
-  font: 600 1.25rem/1 var(--sans);
-  cursor: pointer;
-}
-.qty-btn[data-delta="-1"] { grid-area: minus; border-radius: var(--r-sm) 0 0 var(--r-sm); }
-.qty-btn[data-delta="1"] { grid-area: plus; border-radius: 0 var(--r-sm) var(--r-sm) 0; }
-.qty-btn:hover:not(:disabled) { background: var(--sage); }
-.qty-btn:disabled { color: var(--rule); cursor: not-allowed; }
-.qty-btn:focus-visible { position: relative; outline: 2px solid var(--pine); outline-offset: -2px; }
 .qty-field {
   grid-area: field;
   display: flex;
   align-items: center;
   gap: .3rem;
   height: 2.5rem;
-  padding-inline: .5rem;
-  border-block: 1px solid var(--rule);
+  padding-inline: .75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
   background: var(--card);
   cursor: text;
 }
@@ -1106,23 +1091,23 @@ mark { color: var(--ink); }
 
 /* Смена цвета — без движения, поэтому и при reduced motion */
 .lot { transition: border-color .2s ease, box-shadow .2s ease; }
-.lot-add, .qty-btn, .cart-fab, .cart-close, .order-submit, .order-back, .contact-email, .segment, .cart-item-remove {
+.lot-add, .cart-fab, .cart-close, .order-submit, .order-back, .contact-email, .segment, .cart-item-remove {
   transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
 }
 button.variety-photo img { transition: opacity .15s ease; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Нажатие: кнопка «слышит» пользователя */
-  .lot-add, .qty-btn, .cart-fab, .cart-close, .order-submit, .order-back, .contact-email, button.variety-photo {
+  .lot-add, .cart-fab, .cart-close, .order-submit, .order-back, .contact-email, button.variety-photo {
     transition-property: background-color, color, box-shadow, transform;
     transition-duration: .15s;
     transition-timing-function: var(--ease-out);
   }
-  .lot-add:active, .qty-btn:active:not(:disabled), .cart-fab:active, .cart-close:active,
+  .lot-add:active, .cart-fab:active, .cart-close:active,
   .order-submit:active, .order-back:active, .contact-email:active { transform: scale(.97); }
   button.variety-photo:active { transform: scale(.98); }
 
-  /* «В заявку» → степпер, новая строка в панели, условные поля формы: мягкое появление */
+  /* «В заявку» → поле объёма, новая строка в панели, условные поля формы: мягкое появление */
   .qty, .cart-item, .order-when { transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
   @starting-style {
     .qty { opacity: 0; transform: scale(.97); }

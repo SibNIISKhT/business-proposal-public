@@ -1,13 +1,11 @@
 // Заявка (корзина): покупатель выбирает партии и объём, состав открывается в боковой панели.
 // Партии описаны в разметке: <li class="lot" data-lot data-price [data-stock]>. Без data-stock
 // объём «по запросу» (картофель) — потолка нет. Остаток партии — потолок объёма в заявке.
+// Объём покупатель вписывает сам: шага и минимальной партии нет (фасовка и вес биг-бэгов разные).
 // Состав хранится в localStorage этого браузера; цены и остатки всегда берутся из страницы.
 // Отправки пока нет: сайт статический, форма заявки — в order-form.js.
 (() => {
   const STORAGE_KEY = "catalog-cart-v1";
-  // Шаг кнопок «−»/«+» по разделу каталога; в поле можно вписать любое целое число.
-  const STEP_BY_CATEGORY = { grain: 1000, potatoes: 100, flax: 10, grasses: 10 };
-  const DEFAULT_STEP = 10;
 
   const numberFormat = new Intl.NumberFormat("ru-RU");
   const formatKg = (kg) => `${numberFormat.format(kg)} кг`;
@@ -18,6 +16,8 @@
   const list = panel.querySelector(".cart-items");
   const lots = readLots();
   const cart = loadCart();
+  // Партии, у которых нажали «В заявку», но объём ещё не вписали: поле в плитке открыто, в заявке их нет.
+  const pending = new Set();
   const rows = new Map();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -44,7 +44,6 @@
         harvest: element.querySelector(".lot-harvest").textContent.trim(),
         price: Number(element.dataset.price),
         stock: stock > 0 ? stock : null,
-        step: STEP_BY_CATEGORY[element.closest(".category").id] ?? DEFAULT_STEP,
       });
     }
     return result;
@@ -87,35 +86,20 @@
     render();
   }
 
-  // Степпер «− [поле] кг +». Один и тот же вид в плитке партии и в строке панели.
+  // Поле объёма «[___] кг» с подсказкой об остатке. Один и тот же вид в плитке партии и в строке панели.
   function createStepper(lot) {
     const stepper = document.createElement("div");
     stepper.className = "qty";
     stepper.setAttribute("role", "group");
     stepper.setAttribute("aria-label", `Объём: ${lot.name}, ${lot.code}`);
     stepper.innerHTML = `
-      <button class="qty-btn" type="button" data-delta="-1"><span aria-hidden="true">−</span></button>
       <label class="qty-field">
         <input class="qty-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done">
         <span class="qty-unit">кг</span>
       </label>
-      <button class="qty-btn" type="button" data-delta="1"><span aria-hidden="true">+</span></button>
       <p class="qty-note"></p>`;
-    const [minus, plus] = stepper.querySelectorAll(".qty-btn");
     const input = stepper.querySelector(".qty-input");
-    minus.setAttribute("aria-label", `Меньше на ${formatKg(lot.step)}`);
-    plus.setAttribute("aria-label", `Больше на ${formatKg(lot.step)}`);
     input.setAttribute("aria-label", "Объём, кг");
-
-    const step = (delta) => {
-      const current = cart.get(lot.id) ?? 0;
-      const next = current + delta * lot.step;
-      // «−» с минимального объёма убирает позицию; «+» у потолка встаёт ровно на остаток.
-      setKg(lot.id, next);
-      if (!cart.has(lot.id)) afterRemove(lot, stepper);
-    };
-    minus.addEventListener("click", () => step(-1));
-    plus.addEventListener("click", () => step(1));
 
     // В поле число с пробелами между разрядами; пока человек печатает, оставляем только цифры.
     // Применяем на Enter и при уходе из поля.
@@ -125,6 +109,9 @@
     });
     const commit = () => {
       const typed = Number(input.value.replace(/\D/g, ""));
+      // Пустое поле у партии, которой ещё нет в заявке: ждём ввода, закроет его уход фокуса.
+      if (!typed && !cart.has(lot.id)) return;
+      pending.delete(lot.id);
       setKg(lot.id, typed);
       // Поле в фокусе render() не трогает — показываем принятое значение явно (например, обрезанное по остатку).
       input.value = cart.has(lot.id) ? numberFormat.format(cart.get(lot.id)) : "";
@@ -136,23 +123,42 @@
       if (event.key === "Enter") {
         event.preventDefault();
         commit();
+      } else if (event.key === "Escape" && pending.has(lot.id)) {
+        // Передумали добавлять: возвращаем кнопку «В заявку». В панели Escape закрывает диалог, как обычно.
+        event.preventDefault();
+        pending.delete(lot.id);
+        render();
+        lot.element.querySelector(".lot-add").focus();
       }
     });
+    // Ушли из пустого поля, так и не вписав объём, — партия не добавлена, снова показываем «В заявку».
+    // Проверяем после смены фокуса: клик по «весь остаток» внутри поля закрывать его не должен.
+    stepper.addEventListener("focusout", () => {
+      setTimeout(() => {
+        if (!pending.has(lot.id) || stepper.contains(document.activeElement)) return;
+        pending.delete(lot.id);
+        render();
+      });
+    });
 
-    stepper.querySelector(".qty-note").addEventListener("click", (event) => {
+    const note = stepper.querySelector(".qty-note");
+    // Safari не переводит фокус на кнопку при клике: без этого поле потеряло бы фокус раньше клика.
+    note.addEventListener("mousedown", (event) => {
+      if (event.target.closest(".qty-all")) event.preventDefault();
+    });
+    note.addEventListener("click", (event) => {
       if (!event.target.closest(".qty-all")) return;
+      pending.delete(lot.id);
       setKg(lot.id, lot.stock);
-      stepper.querySelector(".qty-input").focus();
+      input.focus();
     });
     return stepper;
   }
 
   function updateStepper(stepper, lot, kg) {
     const input = stepper.querySelector(".qty-input");
-    if (document.activeElement !== input || input.value === "") input.value = numberFormat.format(kg);
-    const [, plus] = stepper.querySelectorAll(".qty-btn");
+    if (kg && (document.activeElement !== input || input.value === "")) input.value = numberFormat.format(kg);
     const atMax = lot.stock !== null && kg >= lot.stock;
-    plus.disabled = atMax;
 
     // Подпись меняем, только когда меняется её смысл: иначе пропадёт фокус с «весь остаток».
     const note = stepper.querySelector(".qty-note");
@@ -178,13 +184,13 @@
   }
 
   // Позиция убрана: в плитке снова кнопка «В заявку», фокус переводим на неё,
-  // чтобы клавиатура не потерялась на исчезнувшем степпере.
+  // чтобы клавиатура не потерялась в исчезнувшем поле.
   function afterRemove(lot, stepper) {
     if (lot.element.contains(stepper)) lot.element.querySelector(".lot-add").focus();
     else (list.querySelector(".cart-item:not(.is-leaving) .qty-input") ?? panel.querySelector(".cart-close")).focus();
   }
 
-  // Кнопка «В заявку» и степпер в каждой плитке партии.
+  // Кнопка «В заявку» и поле объёма в каждой плитке партии.
   function mountLotControls(lot) {
     const box = document.createElement("div");
     box.className = "lot-cart";
@@ -193,10 +199,13 @@
     add.className = "lot-add";
     add.textContent = "В заявку";
     add.setAttribute("aria-label", `Добавить в заявку: ${lot.name}, ${lot.code}, ${lot.harvest}`);
+    // Объёма по умолчанию нет: открываем пустое поле, в заявку партия попадёт, когда объём впишут.
     add.addEventListener("click", () => {
-      setKg(lot.id, lot.step);
-      lot.element.querySelector(".qty-input").focus();
-      lot.element.querySelector(".qty-input").select();
+      pending.add(lot.id);
+      const input = lot.element.querySelector(".qty-input");
+      input.value = "";
+      render();
+      input.focus();
     });
     box.append(add, createStepper(lot));
     lot.element.append(box);
@@ -204,11 +213,12 @@
 
   function renderLot(lot) {
     const kg = cart.get(lot.id);
+    const open = Boolean(kg) || pending.has(lot.id);
     lot.element.classList.toggle("in-cart", Boolean(kg));
-    lot.element.querySelector(".lot-add").hidden = Boolean(kg);
+    lot.element.querySelector(".lot-add").hidden = open;
     const stepper = lot.element.querySelector(".qty");
-    stepper.hidden = !kg;
-    if (kg) updateStepper(stepper, lot, kg);
+    stepper.hidden = !open;
+    if (open) updateStepper(stepper, lot, kg);
   }
 
   function createRow(lot) {
