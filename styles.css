@@ -263,6 +263,7 @@ p { text-wrap: pretty; }
 }
 .variety-photo-label { font-size: .75rem; line-height: 1; }
 button.variety-photo { cursor: zoom-in; transition: background-color .15s; }
+button.variety-photo[aria-busy="true"] { cursor: progress; }
 button.variety-photo:hover { background: color-mix(in srgb, var(--sage) 80%, var(--pine)); }
 button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
 .variety-photo.has-photo::before { display: none; }

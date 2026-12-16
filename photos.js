@@ -3,12 +3,15 @@
 // Пока у сорта снимков нет, миниатюра — заглушка с иконкой культуры, а в просмотре
 // показывается слайд «Фото сорта появится позже».
 (() => {
-  const PHOTOSWIPE = "./vendor/photoswipe/photoswipe.esm.min.js";
+  // Версия в адресе сбрасывает кэш браузера при обновлении библиотеки, как у photoswipe.css.
+  const PHOTOSWIPE = "./vendor/photoswipe/photoswipe.esm.min.js?v=5.4.4";
   // Размер превью, как THUMB_SIZE в tools/build_photos.py.
   const THUMB_WIDTH = 480;
   const THUMB_HEIGHT = 360;
   const manifest = window.CATALOG_PHOTOS ?? {};
   let loadPhotoSwipe;
+  // Просмотрщик один на страницу: занят, пока модуль грузится и пока просмотр открыт.
+  let viewerBusy = false;
 
   const i18n = {
     closeTitle: "Закрыть",
@@ -88,9 +91,42 @@
     return button;
   }
 
+  // Библиотека просмотра грузится один раз: заранее, пока браузер простаивает
+  // (см. warmUpViewer), или по первому клику. При ошибке сети следующий вызов пробует снова.
+  function getPhotoSwipe() {
+    loadPhotoSwipe ??= import(PHOTOSWIPE)
+      .then((module) => module.default)
+      .catch((error) => {
+        loadPhotoSwipe = undefined;
+        throw error;
+      });
+    return loadPhotoSwipe;
+  }
+
+  // Без прогрева первый клик по фото ждал загрузки модуля (около 1,7 с на GitHub Pages).
+  // Грузим его после загрузки страницы в простое, а при наведении или фокусе на фото — сразу.
+  function warmUpViewer() {
+    const warm = () => getPhotoSwipe().catch(() => {});
+    const whenIdle = window.requestIdleCallback ?? ((callback) => setTimeout(callback, 1500));
+    if (document.readyState === "complete") whenIdle(warm);
+    else window.addEventListener("load", () => whenIdle(warm), { once: true });
+    return warm;
+  }
+
   async function openViewer(slides, name, button, cropIcon) {
-    loadPhotoSwipe ??= import(PHOTOSWIPE).then((module) => module.default);
-    const PhotoSwipe = await loadPhotoSwipe;
+    // Повторные клики, пока модуль догружается или просмотр открыт, второй просмотрщик не создают.
+    if (viewerBusy) return;
+    viewerBusy = true;
+    button.setAttribute("aria-busy", "true");
+    let PhotoSwipe;
+    try {
+      PhotoSwipe = await getPhotoSwipe();
+    } catch {
+      viewerBusy = false;
+      return;
+    } finally {
+      button.removeAttribute("aria-busy");
+    }
     const hasPhotos = slides.some((slide) => slide.src);
 
     const pswp = new PhotoSwipe({
@@ -130,9 +166,11 @@
 
     // Иконка культуры для слайда-заглушки берётся из CSS-переменной раздела.
     pswp.on("firstUpdate", () => pswp.element.style.setProperty("--crop-icon", cropIcon));
+    pswp.on("destroy", () => { viewerBusy = false; });
     pswp.init();
   }
 
+  const warm = warmUpViewer();
   for (const variety of document.querySelectorAll("[data-variety]")) {
     const placeholder = variety.querySelector(".variety-photo");
     if (!placeholder) continue;
@@ -145,6 +183,9 @@
       const cropIcon = getComputedStyle(button).getPropertyValue("--crop-icon");
       openViewer(slides, name, button, cropIcon);
     });
+    for (const type of ["pointerenter", "focus", "touchstart"]) {
+      button.addEventListener(type, warm, { once: true, passive: true });
+    }
     placeholder.replaceWith(button);
   }
 })();
