@@ -50,7 +50,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .12em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-html { scroll-padding-top: 4.75rem; }
+html { scroll-padding-top: calc(var(--nav-bottom, 4.25rem) + 2.25rem); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -275,17 +275,33 @@ p { text-wrap: pretty; }
 /* Карточка сорта читается сверху вниз:
    шапка (фото, название, Госреестр, цена) → описание → партии → характеристики.
    Сильнее всего выделены название (антиква) и цена (жирный sans). */
-.varieties { display: grid; gap: var(--space-4); }
+.varieties, .crop { display: grid; gap: var(--space-4); }
+.varieties:has(> .crop) { gap: var(--space-8); }
+/* Заголовок культуры прилипает под меню групп, пока на экране её карточки:
+   меню отвечает «какой раздел», заголовок — «какая культура». */
 .crop-heading {
+  position: sticky;
+  inset-block-start: var(--nav-bottom, 4.25rem);
+  z-index: 1;
   margin-bottom: calc(-1 * var(--space-2));
-  padding-inline: calc(var(--card-pad) + 1px);
+  padding: var(--space-2) calc(var(--card-pad) + 1px);
+  border-radius: var(--r-md);
   color: var(--pine);
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
+  transition: background-color .15s, box-shadow .15s;
 }
-.variety + .crop-heading { margin-top: var(--space-3); }
+.crop-heading.is-stuck {
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 .5rem 1rem -.9rem #202b2566, inset 0 -1px 0 var(--card-line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .crop-heading { transition: none; }
+}
 
 .variety {
   --photo: 12rem;

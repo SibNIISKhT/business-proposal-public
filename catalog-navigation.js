@@ -4,8 +4,28 @@ const categories = [...categoryNav.querySelectorAll("a")].map((link) => ({
   section: document.getElementById(link.hash.slice(1)),
 }));
 
+const cropHeadings = [...document.querySelectorAll(".crop-heading")];
+const root = document.documentElement;
+
 let currentLink;
 let frame;
+let navBottom = 0;
+
+// Нижняя граница липкого меню: под неё прилипают заголовки культур, от неё считаются якоря.
+function measureNav() {
+  const top = parseFloat(getComputedStyle(categoryNav).insetBlockStart) || 0;
+  navBottom = top + categoryNav.offsetHeight;
+  root.style.setProperty("--nav-bottom", `${navBottom}px`);
+}
+
+// Тень и фон у заголовка культуры — только пока он прилип под меню.
+function markStuckHeadings() {
+  for (const heading of cropHeadings) {
+    const group = heading.parentElement.getBoundingClientRect();
+    const stuck = heading.getBoundingClientRect().top <= navBottom + 1 && group.bottom > navBottom;
+    heading.classList.toggle("is-stuck", stuck && group.top < navBottom);
+  }
+}
 
 // Меню прокручивается вбок на узких экранах: затемняем правый край, пока справа есть пункты.
 function showOverflowHint() {
@@ -32,6 +52,7 @@ function showCurrentCategory() {
     }
   }
   showOverflowHint();
+  markStuckHeadings();
 }
 
 function scheduleCategoryUpdate() {
@@ -42,4 +63,9 @@ window.addEventListener("scroll", scheduleCategoryUpdate, { passive: true });
 window.addEventListener("resize", scheduleCategoryUpdate);
 window.addEventListener("pageshow", scheduleCategoryUpdate);
 categoryNav.addEventListener("scroll", showOverflowHint, { passive: true });
+new ResizeObserver(() => {
+  measureNav();
+  scheduleCategoryUpdate();
+}).observe(categoryNav);
+measureNav();
 showCurrentCategory();
