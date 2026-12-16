@@ -607,3 +607,15 @@ mark { color: var(--ink); }
 .questions-list li:target { outline: 2px solid var(--ochre); }
 .questions-list a { display: inline-block; margin-top: var(--space-1); color: var(--pine); font-size: .85rem; }
 .review mark.check:target { outline: 2px solid var(--ochre); outline-offset: 2px; }
+
+/* Заголовки колонок закреплены под навигацией по группам (на узких экранах подписи стоят у ячеек). */
+@media (min-width: 58.01rem) {
+  .column-heads {
+    position: sticky;
+    inset-block-start: 3.75rem;
+    z-index: 1;
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--rule);
+  }
+  .category :is(mark, article)[id] { scroll-margin-top: 7rem; }
+}
