@@ -207,13 +207,13 @@ p { text-wrap: pretty; }
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  transition: background-color .15s, box-shadow .15s;
+  transition: background-color .15s, color .15s, box-shadow .15s;
 }
+/* Прилипнув, заголовок становится тёмно-зелёной плашкой, как активный пункт меню */
 .crop-heading.is-stuck {
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 .5rem 1rem -.9rem #202b2566, inset 0 -1px 0 var(--card-line);
+  background: var(--pine);
+  color: var(--paper);
+  box-shadow: 0 .5rem 1rem -.6rem #202b2580;
 }
 @media (prefers-reduced-motion: reduce) {
   .crop-heading { transition: none; }
