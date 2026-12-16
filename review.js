@@ -2,6 +2,8 @@
 // Каждый <mark class="check" data-q="ключ" data-question="текст вопроса"> получает номер-кнопку.
 // По наведению или нажатию рядом всплывает текст вопроса, а внизу страницы собирается
 // полный список. Повторные маркеры с тем же ключом получают тот же номер.
+// Кнопка «Копировать» (в подсказке и в списке) кладёт в буфер «Вопрос N. Текст»,
+// чтобы вопрос можно было вставить в общий чат и ответить на него.
 // Перед публикацией убрать класс review у <html>.
 (() => {
   const root = document.documentElement;
@@ -11,8 +13,54 @@
   const tip = document.querySelector("#check-tip");
   let activeRef = null;
   let pinned = false;
+  let hideTimer = 0;
+
+  const copyIcon = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+  const doneIcon = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  const formatQuestion = (question) => `Вопрос ${question.number}. ${question.text}`;
+
+  async function writeClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    }
+  }
+
+  function copyButton(getText, label = "Копировать") {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-question";
+    const idle = () => { button.innerHTML = `${copyIcon}<span>${label}</span>`; };
+    idle();
+    let timer = 0;
+    button.addEventListener("click", async () => {
+      const ok = await writeClipboard(getText());
+      button.innerHTML = ok ? `${doneIcon}<span>Скопировано</span>` : `<span>Не удалось скопировать</span>`;
+      button.classList.toggle("is-done", ok);
+      clearTimeout(timer);
+      timer = setTimeout(() => { idle(); button.classList.remove("is-done"); }, 1800);
+    });
+    return button;
+  }
+
+  function scheduleHide() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hideTip, 300);
+  }
 
   function hideTip() {
+    clearTimeout(hideTimer);
     activeRef?.removeAttribute("aria-describedby");
     activeRef?.setAttribute("aria-expanded", "false");
     activeRef = null;
@@ -40,6 +88,7 @@
   }
 
   function showTip(ref) {
+    clearTimeout(hideTimer);
     if (ref === activeRef) return;
 
     hideTip();
@@ -50,7 +99,10 @@
     label.textContent = `Вопрос ${question.number}`;
     const text = document.createElement("span");
     text.textContent = question.text;
-    tip.append(label, text);
+    const head = document.createElement("div");
+    head.className = "check-tip-head";
+    head.append(label, copyButton(() => formatQuestion(question)));
+    tip.append(head, text);
     tip.hidden = false;
     ref.setAttribute("aria-describedby", tip.id);
     ref.setAttribute("aria-expanded", "true");
@@ -64,14 +116,14 @@
     ref.addEventListener("pointerleave", (event) => {
       if (event.pointerType === "mouse" && activeRef === ref && !pinned &&
           !tip.contains(event.relatedTarget) && !ref.matches(":focus-visible")) {
-        hideTip();
+        scheduleHide();
       }
     });
     ref.addEventListener("focus", () => {
       if (ref.matches(":focus-visible")) showTip(ref);
     });
-    ref.addEventListener("blur", () => {
-      if (activeRef === ref && !pinned) hideTip();
+    ref.addEventListener("blur", (event) => {
+      if (activeRef === ref && !pinned && !tip.contains(event.relatedTarget)) hideTip();
     });
     ref.addEventListener("click", () => {
       if (activeRef === ref && pinned) {
@@ -104,11 +156,15 @@
     mark.after(ref);
   }
 
+  tip.addEventListener("pointerenter", () => clearTimeout(hideTimer));
   tip.addEventListener("pointerleave", (event) => {
     if (!pinned && !activeRef?.contains(event.relatedTarget) &&
         !activeRef?.matches(":focus-visible")) {
-      hideTip();
+      scheduleHide();
     }
+  });
+  tip.addEventListener("focusout", (event) => {
+    if (!pinned && activeRef && !tip.contains(event.relatedTarget) && event.relatedTarget !== activeRef) hideTip();
   });
   document.addEventListener("pointerdown", (event) => {
     if (activeRef && !activeRef.contains(event.target) && !tip.contains(event.target)) {
@@ -132,9 +188,19 @@
     const back = document.createElement("a");
     back.href = `#${question.anchor}`;
     back.textContent = "Показать на странице";
-    item.append(text, back);
+    const actions = document.createElement("div");
+    actions.className = "question-actions";
+    actions.append(copyButton(() => formatQuestion(question)), back);
+    item.append(text, actions);
     list.append(item);
   }
+
+  const copyAll = copyButton(
+    () => [...questions.values()].map(formatQuestion).join("\n\n"),
+    "Скопировать все вопросы",
+  );
+  copyAll.classList.add("copy-all");
+  list.before(copyAll);
 
   for (const counter of document.querySelectorAll(".questions-count")) {
     counter.textContent = questions.size;

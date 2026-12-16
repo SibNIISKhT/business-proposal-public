@@ -771,6 +771,30 @@ mark { color: var(--ink); }
 }
 .check-tip strong { color: var(--marker); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
 .check-tip[hidden] { display: none; }
+.check-tip-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.copy-question {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 1.9rem;
+  padding: .15rem .55rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: var(--paper);
+  color: var(--pine);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-question:hover { background: var(--sage); }
+.copy-question.is-done { border-color: var(--pine); }
+.copy-question svg { flex: none; }
+.check-tip .copy-question { border-color: #fbf9f24d; background: transparent; color: var(--paper); }
+.check-tip .copy-question:hover { background: #fbf9f21a; }
+.check-tip .copy-question.is-done { border-color: var(--marker); color: var(--marker); }
+.question-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
+.copy-all { margin-top: var(--space-3); }
 .review-banner {
   display: flex;
   flex-wrap: wrap;
@@ -789,7 +813,7 @@ mark { color: var(--ink); }
 .questions-list li { padding: var(--space-3) var(--space-4); border-left: 4px solid var(--marker); border-bottom: 1px solid var(--rule); }
 .questions-list li::marker { color: var(--ink); font-weight: 700; }
 .questions-list li:target { outline: 2px solid var(--ochre); }
-.questions-list a { display: inline-block; margin-top: var(--space-1); color: var(--pine); font-size: .85rem; }
+.questions-list a { display: inline-block; color: var(--pine); font-size: .85rem; }
 .review mark.check:target { outline: 2px solid var(--ochre); outline-offset: 2px; }
 
 /* Заголовки колонок закреплены под навигацией по группам (на узких экранах подписи стоят у ячеек). */
