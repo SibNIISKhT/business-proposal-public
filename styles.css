@@ -52,7 +52,7 @@ body, h1, h2, h3, h4, p, figure { margin: 0; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .12em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-html { scroll-padding-top: calc(var(--nav-bottom, 4.25rem) + 2.25rem); }
+html { scroll-padding-top: calc(var(--nav-bottom, 4.375rem) + 2.25rem); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -134,7 +134,8 @@ p { text-wrap: pretty; }
 #grasses, .category-nav a[href="#grasses"] { --crop-icon: var(--icon-grass); }
 #potatoes, .category-nav a[href="#potatoes"] { --crop-icon: var(--icon-potato); }
 
-/* Меню групп: прилипает к верху, лежит поверх карточек полупрозрачной панелью */
+/* Меню групп: прилипает к верху, лежит поверх карточек почти непрозрачной панелью
+   (при более прозрачном фоне сквозь меню читается текст карточек) */
 .category-nav {
   position: sticky;
   inset-block-start: var(--space-2);
@@ -147,15 +148,24 @@ p { text-wrap: pretty; }
   scrollbar-width: none;
   border: 1px solid var(--rule);
   border-radius: var(--r-lg);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   box-shadow: 0 .6rem 1.4rem -1rem color-mix(in srgb, var(--ink) 40%, transparent);
 }
 .category-nav::-webkit-scrollbar { display: none; }
-.category-nav.has-more {
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+/* Справа есть ещё пункты: пункты затухают к правому краю. Не маской на всё меню —
+   она делала прозрачной и подложку, и сквозь неё читался текст карточек, —
+   а белым градиентом, прилипшим к правому краю прокрутки. */
+.category-nav.has-more::after {
+  content: "";
+  position: sticky;
+  right: 0;
+  flex: none;
+  width: 2.5rem;
+  margin-inline-start: calc(-2.5rem - var(--space-1));
+  background: linear-gradient(90deg, transparent, var(--paper));
+  pointer-events: none;
 }
 .category-nav a {
   display: flex;
@@ -202,23 +212,26 @@ p { text-wrap: pretty; }
    меню отвечает «какой раздел», заголовок — «какая культура». */
 .crop-heading {
   position: sticky;
-  inset-block-start: var(--nav-bottom, 4.25rem);
+  inset-block-start: var(--nav-bottom, 4.375rem);
   z-index: 1;
   margin-bottom: calc(-1 * var(--space-2));
   padding: var(--space-2) calc(var(--card-pad) + 1px);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   color: var(--pine);
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  transition: background-color .15s, color .15s, box-shadow .15s;
+  transition: background-color .15s, box-shadow .15s;
 }
-/* Прилипнув, заголовок становится тёмно-зелёной плашкой, как активный пункт меню */
+/* Прилипнув, заголовок становится светлой плашкой — вторым ярусом меню, с тем же фоном,
+   рамкой и тенью. Тёмными в шапке остаются только активный пункт меню и кнопка заявки,
+   поэтому блоки не сливаются; от меню плашку отделяет зазор (см. --nav-bottom). */
 .crop-heading.is-stuck {
-  background: var(--pine);
-  color: var(--paper);
-  box-shadow: 0 .5rem 1rem -.6rem color-mix(in srgb, var(--ink) 50%, transparent);
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    0 .6rem 1.4rem -1rem color-mix(in srgb, var(--ink) 40%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   .crop-heading { transition: none; }
@@ -379,18 +392,21 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 }
 .region-count::after { content: ""; position: absolute; inset: -.4rem -.2rem; }
 .region-count:hover { color: var(--pine); }
+/* Подсказка кодов и регионов — белая карточка с рамкой и тенью: под ней часто
+   тёмно-зелёная кнопка «В заявку», и зелёная подсказка с ней сливалась. */
 .generation-tip {
   position: fixed;
   z-index: 2;
   width: max-content;
   max-width: min(17rem, calc(100vw - 1.5rem));
   padding: .5rem .7rem;
+  border: 1px solid var(--rule);
   border-radius: var(--r-sm);
-  background: var(--pine);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
   font-size: .875rem;
   line-height: 1.4;
-  box-shadow: 0 .2rem .6rem color-mix(in srgb, var(--ink) 19%, transparent);
+  box-shadow: 0 .5rem 1.5rem -.25rem color-mix(in srgb, var(--ink) 25%, transparent);
 }
 
 /* Характеристики: плитки «подпись → значение». Жирным только числа;
@@ -733,7 +749,8 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  height: calc(2.75rem + 2 * var(--space-1) + 2px);
+  /* Высота — ровно как у меню: её меряет catalog-navigation.js */
+  height: var(--nav-height, calc(2.75rem + 2 * var(--space-1) + 2px));
   padding: 0 var(--space-6) 0 var(--space-4);
   border: 0;
   border-radius: var(--r-lg);
@@ -764,6 +781,10 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 .cart-fab-total { font-weight: 400; font-variant-numeric: tabular-nums; opacity: .85; }
 /* Меню групп уступает место кнопке заявки в своём ряду */
 .has-cart .category-nav { margin-right: calc(var(--cart-fab-w, 0px) + var(--space-2)); }
+/* На планшете сумму не показываем (она есть в панели), иначе кнопка отъедает пол-меню */
+@media (max-width: 64rem) {
+  .cart-fab-total { display: none; }
+}
 
 /* Панель заявки: справа на всю высоту, на телефоне — снизу */
 html:has(.cart-panel[open]) { overflow: hidden; }

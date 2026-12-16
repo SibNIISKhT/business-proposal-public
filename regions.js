@@ -22,6 +22,7 @@
   const tooltip = createTooltip({
     tip,
     render: (button) => { tip.textContent = `Регионы допуска: ${namesOf(button).join(", ")}.`; },
+    offset: { x: 0, y: 6 },
   });
 
   for (const button of document.querySelectorAll(".region-count")) {

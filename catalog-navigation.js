@@ -13,10 +13,14 @@
   let frame;
   let navBottom = 0;
 
-  // Нижняя граница липкого меню: под неё прилипают заголовки культур, от неё считаются якоря.
+  // Нижняя граница липкого меню вместе с зазором под ним: под неё прилипают заголовки культур,
+  // от неё считаются якоря. Зазор равен отступу меню от верха окна: 8 / меню / 8 / заголовок.
+  // Высоту меню берёт и кнопка заявки, чтобы стоять с ним вровень.
   function measureNav() {
     const top = parseFloat(getComputedStyle(categoryNav).insetBlockStart) || 0;
-    navBottom = top + categoryNav.offsetHeight;
+    const height = categoryNav.getBoundingClientRect().height;
+    navBottom = top + height + top;
+    root.style.setProperty("--nav-height", `${height}px`);
     root.style.setProperty("--nav-bottom", `${navBottom}px`);
   }
 

@@ -17,6 +17,7 @@
   const tooltip = createTooltip({
     tip,
     render: (button) => { tip.textContent = generations[codeOf(button)]?.text; },
+    offset: { x: 0, y: 6 },
   });
 
   for (const button of document.querySelectorAll(".generation-code")) {
