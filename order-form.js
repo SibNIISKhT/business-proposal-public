@@ -1,5 +1,6 @@
 // Форма заявки в панели (cart.js): контакты, местонахождение, НДС, реквизиты файлом или вручную,
 // подписант. Состав полей — по переписке с отделом коммерциализации.
+// Обязателен только телефон: остальное отдел уточнит при звонке.
 // Отправки пока нет: сайт статический. submitOrder() собирает данные и показывает заглушку;
 // когда появится приёмник заявок, достаточно добавить fetch туда.
 (() => {
@@ -45,12 +46,7 @@
       if (inn.length !== 10 && inn.length !== 12) return "ИНН — 10 цифр у организации или 12 у ИП";
       return isValidInn(inn) ? "" : "Проверьте ИНН: не сходится контрольное число";
     },
-    kpp: (v) => {
-      const kpp = digits(v);
-      const innLength = digits(form.elements.inn.value).length;
-      if (!kpp) return innLength === 10 ? "У организации нужен КПП" : "";
-      return kpp.length === 9 ? "" : "КПП — 9 цифр";
-    },
+    kpp: (v) => (digits(v).length === 9 ? "" : "КПП — 9 цифр"),
     ogrn: (v) => ([13, 15].includes(digits(v).length) ? "" : "ОГРН — 13 цифр, ОГРНИП — 15"),
     bik: (v) => (/^04\d{7}$/.test(digits(v)) ? "" : "БИК — 9 цифр, начинается с 04"),
     corrAccount: (v) => {
@@ -106,8 +102,8 @@
 
   function validateField(input) {
     const check = checks[input.dataset.check];
-    // Пустые поля проверяет required; КПП обязателен не всегда, поэтому проверяется и пустым.
-    const custom = check && (input.value || input.dataset.check === "kpp") ? check(input.value, input) : "";
+    // Обязателен только телефон (атрибут required); остальные поля проверяются, если заполнены.
+    const custom = check && input.value ? check(input.value, input) : "";
     input.setCustomValidity(custom);
     const message = custom || nativeMessage(input);
     const group = input.type === "radio" ? [...form.elements[input.name]] : [input];
@@ -249,9 +245,9 @@
     syncConditional();
     saveDraft();
     if (triedSubmit && event.target.name) validateField(event.target);
-    // От ИНН зависит обязательность КПП, от БИК — проверка счетов.
-    if (triedSubmit && ["inn", "bik"].includes(event.target.name)) {
-      for (const name of ["kpp", "account", "corrAccount"]) {
+    // От БИК зависит проверка счетов.
+    if (triedSubmit && event.target.name === "bik") {
+      for (const name of ["account", "corrAccount"]) {
         if (!form.elements[name].disabled) validateField(form.elements[name]);
       }
     }

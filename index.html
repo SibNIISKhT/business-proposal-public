@@ -8,7 +8,7 @@
   <title>Каталог семян и картофеля — СибНИИСХиТ</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css?v=5.4.4">
-  <link rel="stylesheet" href="styles.css?v=2026-12-18s">
+  <link rel="stylesheet" href="styles.css?v=2026-12-18t">
 </head>
 <body id="top">
   <a class="skip" href="#assortment">К ассортименту</a>
@@ -789,21 +789,21 @@
 
           <fieldset class="order-group">
             <legend>Контактное лицо</legend>
-            <label class="field"><span class="field-label">ФИО</span><input name="contactName" autocomplete="name" required></label>
+            <label class="field"><span class="field-label">ФИО</span><input name="contactName" autocomplete="name"></label>
             <div class="field-row">
               <label class="field"><span class="field-label">Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required data-check="phone"></label>
-              <label class="field"><span class="field-label">Почта</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+              <label class="field"><span class="field-label">Почта</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
             </div>
           </fieldset>
 
           <fieldset class="order-group">
             <legend>Где находится организация</legend>
             <div class="choice-row">
-              <label class="choice"><input type="radio" name="location" value="tomsk" required> Томская область</label>
+              <label class="choice"><input type="radio" name="location" value="tomsk"> Томская область</label>
               <label class="choice"><input type="radio" name="location" value="other"> <mark class="check" data-q="quarantine" data-question="Карантинный сертификат для покупателя не из Томской области: кто его оформляет — институт или покупатель, сколько это занимает и оплачивается ли отдельно? От ответа зависит подсказка в форме заявки.">Другой регион</mark></label>
             </div>
             <div class="order-when" data-show-when="location=other">
-              <label class="field"><span class="field-label">Регион</span><input name="region" autocomplete="address-level1" required></label>
+              <label class="field"><span class="field-label">Регион</span><input name="region" autocomplete="address-level1"></label>
               <p class="order-hint">Для&nbsp;вывоза семян за&nbsp;пределы Томской области на&nbsp;партию нужен карантинный сертификат.</p>
             </div>
           </fieldset>
@@ -811,7 +811,7 @@
           <fieldset class="order-group">
             <legend>Налогообложение</legend>
             <div class="choice-row">
-              <label class="choice"><input type="radio" name="vat" value="with" required> Работаем с&nbsp;НДС</label>
+              <label class="choice"><input type="radio" name="vat" value="with"> Работаем с&nbsp;НДС</label>
               <label class="choice"><input type="radio" name="vat" value="without"> Без НДС</label>
             </div>
           </fieldset>
@@ -824,44 +824,44 @@
               <label class="segment"><input type="radio" name="requisites" value="manual"> Заполнить вручную</label>
             </div>
             <div class="order-when" data-show-when="requisites=file">
-              <label class="field"><span class="field-label">Карточка предприятия</span><input name="companyCard" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required data-check="file"><span class="field-help">PDF, DOC, DOCX, JPG или PNG, до&nbsp;10&nbsp;МБ</span></label>
+              <label class="field"><span class="field-label">Карточка предприятия</span><input name="companyCard" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" data-check="file"><span class="field-help">PDF, DOC, DOCX, JPG или PNG, до&nbsp;10&nbsp;МБ</span></label>
             </div>
             <div class="order-when" data-show-when="requisites=manual">
-              <label class="field"><span class="field-label">Полное наименование</span><input name="orgName" autocomplete="organization" placeholder="ООО «Нива»" required></label>
+              <label class="field"><span class="field-label">Полное наименование</span><input name="orgName" autocomplete="organization" placeholder="ООО «Нива»"></label>
               <div class="field-row">
-                <label class="field"><span class="field-label">ИНН</span><input name="inn" inputmode="numeric" autocomplete="off" required data-check="inn"></label>
+                <label class="field"><span class="field-label">ИНН</span><input name="inn" inputmode="numeric" autocomplete="off" data-check="inn"></label>
                 <label class="field"><span class="field-label">КПП <span class="field-optional">для&nbsp;юрлица</span></span><input name="kpp" inputmode="numeric" autocomplete="off" data-check="kpp"></label>
               </div>
-              <label class="field"><span class="field-label">ОГРН или ОГРНИП</span><input name="ogrn" inputmode="numeric" autocomplete="off" required data-check="ogrn"></label>
-              <label class="field"><span class="field-label">Юридический адрес</span><textarea name="legalAddress" rows="2" required></textarea></label>
+              <label class="field"><span class="field-label">ОГРН или ОГРНИП</span><input name="ogrn" inputmode="numeric" autocomplete="off" data-check="ogrn"></label>
+              <label class="field"><span class="field-label">Юридический адрес</span><textarea name="legalAddress" rows="2"></textarea></label>
               <label class="field"><span class="field-label">Почтовый адрес <span class="field-optional">если отличается</span></span><textarea name="postalAddress" rows="2"></textarea></label>
-              <label class="field"><span class="field-label">Банк</span><input name="bank" required></label>
+              <label class="field"><span class="field-label">Банк</span><input name="bank"></label>
               <div class="field-row">
-                <label class="field"><span class="field-label">БИК</span><input name="bik" inputmode="numeric" autocomplete="off" required data-check="bik"></label>
-                <label class="field"><span class="field-label">Корр. счёт</span><input name="corrAccount" inputmode="numeric" autocomplete="off" required data-check="corrAccount"></label>
+                <label class="field"><span class="field-label">БИК</span><input name="bik" inputmode="numeric" autocomplete="off" data-check="bik"></label>
+                <label class="field"><span class="field-label">Корр. счёт</span><input name="corrAccount" inputmode="numeric" autocomplete="off" data-check="corrAccount"></label>
               </div>
-              <label class="field"><span class="field-label">Расчётный счёт</span><input name="account" inputmode="numeric" autocomplete="off" required data-check="account"></label>
+              <label class="field"><span class="field-label">Расчётный счёт</span><input name="account" inputmode="numeric" autocomplete="off" data-check="account"></label>
             </div>
           </fieldset>
 
           <fieldset class="order-group">
             <legend>Кто подписывает договор</legend>
-            <label class="field"><span class="field-label">ФИО подписанта</span><input name="signerName" required></label>
-            <label class="field"><span class="field-label">Должность</span><input name="signerPosition" placeholder="Директор" required></label>
+            <label class="field"><span class="field-label">ФИО подписанта</span><input name="signerName"></label>
+            <label class="field"><span class="field-label">Должность</span><input name="signerPosition" placeholder="Директор"></label>
             <p class="field-label order-basis-label" id="basis-label">Действует на&nbsp;основании</p>
             <div class="choice-row" role="radiogroup" aria-labelledby="basis-label">
-              <label class="choice"><input type="radio" name="signerBasis" value="charter" required> Устава</label>
+              <label class="choice"><input type="radio" name="signerBasis" value="charter"> Устава</label>
               <label class="choice"><input type="radio" name="signerBasis" value="proxy"> Доверенности</label>
             </div>
             <div class="order-when field-row" data-show-when="signerBasis=proxy">
-              <label class="field"><span class="field-label">Номер доверенности</span><input name="proxyNumber" required></label>
-              <label class="field"><span class="field-label">Дата</span><input name="proxyDate" type="date" required></label>
+              <label class="field"><span class="field-label">Номер доверенности</span><input name="proxyNumber"></label>
+              <label class="field"><span class="field-label">Дата</span><input name="proxyDate" type="date"></label>
             </div>
           </fieldset>
 
-          <label class="field"><span class="field-label">Комментарий <span class="field-optional">необязательно</span></span><textarea name="comment" rows="3" placeholder="Сроки вывоза, вопросы по&nbsp;партиям"></textarea></label>
+          <label class="field"><span class="field-label">Комментарий</span><textarea name="comment" rows="3" placeholder="Сроки вывоза, вопросы по&nbsp;партиям"></textarea></label>
 
-          <label class="choice order-consent"><input type="checkbox" name="consent" required> <span><mark class="check" data-q="consent" data-question="Согласие на обработку персональных данных в форме заявки: есть ли у института или СФНЦА РАН политика обработки персональных данных, на которую можно сослаться? Если нет, подойдёт ли формулировка «Согласен на обработку персональных данных для подготовки договора»?">Согласен на&nbsp;обработку персональных данных для&nbsp;подготовки договора</mark></span></label>
+          <label class="choice order-consent"><input type="checkbox" name="consent"> <span><mark class="check" data-q="consent" data-question="Согласие на обработку персональных данных в форме заявки: есть ли у института или СФНЦА РАН политика обработки персональных данных, на которую можно сослаться? Если нет, подойдёт ли формулировка «Согласен на обработку персональных данных для подготовки договора»?">Согласен на&nbsp;обработку персональных данных для&nbsp;подготовки договора</mark></span></label>
 
           <p class="order-error" role="alert" hidden></p>
           <button class="order-submit" type="submit">Отправить заявку</button>
@@ -878,14 +878,14 @@
   <div id="generation-tip" class="generation-tip" role="status" hidden></div>
   <div id="region-tip" class="generation-tip" role="status" hidden></div>
   <div id="check-tip" class="check-tip review-only" role="group" aria-label="Вопрос на согласование" hidden></div>
-  <script src="tooltip.js?v=2026-12-18s" defer></script>
-  <script src="generations.js?v=2026-12-18s" defer></script>
-  <script src="regions.js?v=2026-12-18s" defer></script>
-  <script src="catalog-navigation.js?v=2026-12-18s" defer></script>
-  <script src="photos/manifest.js?v=2026-12-18s" defer></script>
-  <script src="photos.js?v=2026-12-18s" defer></script>
-  <script src="cart.js?v=2026-12-18s" defer></script>
-  <script src="order-form.js?v=2026-12-18s" defer></script>
-  <script src="review.js?v=2026-12-18s" defer></script>
+  <script src="tooltip.js?v=2026-12-18t" defer></script>
+  <script src="generations.js?v=2026-12-18t" defer></script>
+  <script src="regions.js?v=2026-12-18t" defer></script>
+  <script src="catalog-navigation.js?v=2026-12-18t" defer></script>
+  <script src="photos/manifest.js?v=2026-12-18t" defer></script>
+  <script src="photos.js?v=2026-12-18t" defer></script>
+  <script src="cart.js?v=2026-12-18t" defer></script>
+  <script src="order-form.js?v=2026-12-18t" defer></script>
+  <script src="review.js?v=2026-12-18t" defer></script>
 </body>
 </html>
