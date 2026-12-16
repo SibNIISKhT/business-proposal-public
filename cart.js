@@ -19,6 +19,7 @@
   const lots = readLots();
   const cart = loadCart();
   const rows = new Map();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // Название без номера вопроса режима согласования (кнопка .check-ref внутри заголовка).
   function cleanText(element) {
@@ -180,7 +181,7 @@
   // чтобы клавиатура не потерялась на исчезнувшем степпере.
   function afterRemove(lot, stepper) {
     if (lot.element.contains(stepper)) lot.element.querySelector(".lot-add").focus();
-    else (list.querySelector(".qty-input") ?? panel.querySelector(".cart-close")).focus();
+    else (list.querySelector(".cart-item:not(.is-leaving) .qty-input") ?? panel.querySelector(".cart-close")).focus();
   }
 
   // Кнопка «В заявку» и степпер в каждой плитке партии.
@@ -226,7 +227,8 @@
     const remove = row.querySelector(".cart-item-remove");
     remove.setAttribute("aria-label", `Убрать из заявки: ${lot.name}, ${lot.code}`);
     remove.addEventListener("click", () => {
-      const next = row.nextElementSibling ?? row.previousElementSibling;
+      const others = [...list.querySelectorAll(".cart-item:not(.is-leaving)")].filter((item) => item !== row);
+      const next = others.find((item) => row.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING) ?? others.at(-1);
       setKg(lot.id, 0);
       (next?.querySelector(".cart-item-remove") ?? panel.querySelector(".cart-close")).focus();
     });
@@ -238,8 +240,8 @@
   function renderPanel() {
     for (const [id, row] of rows) {
       if (!cart.has(id)) {
-        row.remove();
         rows.delete(id);
+        removeRow(row);
       }
     }
     for (const [id, kg] of cart) {
@@ -258,7 +260,36 @@
     panel.classList.toggle("is-empty", empty);
     panel.querySelector(".cart-empty").hidden = !empty;
     panel.querySelector(".cart-summary").hidden = empty;
-    panel.querySelector(".cart-total").textContent = formatRub(totalRub());
+    updateTotal(panel.querySelector(".cart-total"), formatRub(totalRub()));
+  }
+
+  // Убранная строка схлопывается по высоте и гаснет, а не исчезает рывком.
+  function removeRow(row) {
+    // Уходящая строка ещё в DOM, но фокус и клики в неё уже не попадают.
+    row.classList.add("is-leaving");
+    row.inert = true;
+    if (reduceMotion.matches || !panel.open || !row.animate) {
+      row.remove();
+      return;
+    }
+    row.style.overflow = "hidden";
+    const { height } = row.getBoundingClientRect();
+    row.animate(
+      [
+        { height: `${height}px`, opacity: 1 },
+        { height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px", borderBottomWidth: "0px" },
+      ],
+      { duration: 200, easing: "cubic-bezier(.23, 1, .32, 1)" },
+    ).finished.then(() => row.remove(), () => row.remove());
+  }
+
+  // Итог меняется с коротким проявлением, чтобы было заметно, что сумма пересчиталась.
+  function updateTotal(element, text) {
+    if (element.textContent === text) return;
+    element.textContent = text;
+    if (!reduceMotion.matches && panel.open && element.animate) {
+      element.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
+    }
   }
 
   function totalRub() {
