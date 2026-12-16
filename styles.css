@@ -81,6 +81,30 @@ h1 {
 }
 h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing: -.025em; }
 .catalog-date { color: var(--sage); font-size: .88rem; }
+.header-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.terms li { display: flex; align-items: baseline; gap: var(--space-2); }
+.terms li::before {
+  content: "";
+  flex: none;
+  width: .7rem;
+  height: .38rem;
+  border: solid var(--ochre);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-.2em) rotate(-45deg);
+}
+.terms-contact { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.terms-contact li::before { border-color: var(--pine); }
 .catalog { padding-block: var(--space-4) var(--space-8); }
 
 .category-nav {
@@ -272,11 +296,10 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
   align-content: start;
   font-style: normal;
 }
-.contact-role, .contact-email-address, .contact-location {
+.contact-role, .contact-location {
   color: var(--muted);
   font-size: .875rem;
 }
-.contact-email-address { overflow-wrap: anywhere; }
 .contact-email {
   display: inline-flex;
   align-items: center;
@@ -291,16 +314,13 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
 }
 .contact-email:hover { text-decoration: underline; }
 .contact-email:focus-visible { outline-color: var(--pine); }
-.contact-phones {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  margin-top: var(--space-2);
-}
-.contact-phones a {
-  display: flex;
+.contact-list { display: grid; gap: 0; margin: var(--space-2) 0 0; }
+.contact-list dt { margin-top: var(--space-2); color: var(--muted); font-size: .75rem; }
+.contact-list dd { margin: 0; overflow-wrap: anywhere; }
+.contact-list a {
+  display: inline-flex;
   align-items: center;
-  min-height: 2rem;
+  min-height: 1.75rem;
   color: var(--pine);
 }
 .contact-location {
@@ -331,3 +351,53 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing:
   .price strong { font-size: .97rem; }
   .unit { font-size: .72rem; }
 }
+
+/* Режим согласования: <html class="review">. Перед публикацией убрать класс. */
+html:not(.review) .review-only { display: none; }
+html:not(.review) mark.check { background: none; color: inherit; }
+mark { color: var(--ink); }
+.review mark.check, .check-sample {
+  padding: 0 .15em;
+  border-radius: .15em;
+  background: #ffe45c;
+  color: var(--ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.check-ref {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  margin-inline-start: .2rem;
+  padding-inline: .2rem;
+  border-radius: 1rem;
+  background: var(--ink);
+  color: #ffe45c;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: .35em;
+}
+.check-ref:hover { background: var(--pine); }
+.review-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-2) var(--gutter);
+  background: #fff3b0;
+  border-bottom: 1px solid #e5c94a;
+  font-size: .875rem;
+}
+.review-banner a { font-weight: 700; }
+.questions { margin-block: 0 var(--space-8); }
+.questions > p { margin-top: var(--space-2); color: var(--muted); font-size: .875rem; }
+.questions-list { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding-inline-start: 1.6rem; }
+.questions-list li { padding: var(--space-3) var(--space-4); border-left: 4px solid #ffe45c; background: #fffbe0; }
+.questions-list li::marker { font-weight: 700; }
+.questions-list li:target { outline: 2px solid var(--ochre); }
+.questions-list a { display: inline-block; margin-top: var(--space-1); color: var(--pine); font-size: .85rem; }
+.review mark.check:target { outline: 2px solid var(--ochre); outline-offset: 2px; }
