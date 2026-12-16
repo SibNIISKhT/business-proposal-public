@@ -327,6 +327,22 @@ button.variety-photo:focus-visible { outline: 2px solid var(--pine); outline-off
 }
 .lot-stock b { color: var(--ink); font-weight: 600; }
 .lot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); font-size: .875rem; }
+/* Широкий экран: партии — отдельной колонкой справа от названия и описания
+   (до 80rem друг под другом, шире — рядом, чтобы не оставлять пустоту слева).
+   Лишняя высота колонки партий уходит в пустую строку-распорку (1fr), а не в зазор
+   между названием и описанием. */
+@media (min-width: 60rem) {
+  .variety {
+    grid-template-columns: var(--photo) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .variety-description { grid-row: 2; }
+  .lots { grid-column: 3; grid-row: 1 / span 3; grid-template-columns: 16rem; margin-top: 0; }
+  .facts { grid-row: 4; }
+}
+@media (min-width: 80rem) {
+  .lots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 15rem; }
+}
 
 .generation-code {
   position: relative;
