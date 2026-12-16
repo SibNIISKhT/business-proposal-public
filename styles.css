@@ -673,53 +673,61 @@ button.variety-photo:hover img { opacity: .88; }
   .deal-step:not(:last-child) > :first-child::after { display: none; }
 }
 
+/* Контакты — главный блок для заявки: тёмный, контрастный, с яркой кнопкой */
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  grid-template-rows: auto 1fr;
   gap: var(--space-6) var(--space-8);
-  margin-block: 0 var(--space-8);
-  padding: clamp(var(--space-4), 3vw, var(--space-8));
-  border-radius: .7rem;
-  background: var(--sage);
+  margin-block: 0 var(--space-12);
+  padding: clamp(var(--space-6), 4vw, var(--space-10));
+  border-radius: var(--r-lg);
+  background: var(--pine);
+  color: var(--paper);
 }
+.contact h2 { color: var(--paper); }
 .contact-intro p { max-width: 55ch; margin-top: var(--space-3); }
+.terms-contact li::before { border-color: var(--sand); }
 .contact address {
+  grid-row: 1 / span 2;
+  grid-column: 2;
   display: grid;
   justify-items: start;
   align-content: start;
   font-style: normal;
 }
-.contact-role, .contact-location {
-  color: var(--muted);
-  font-size: .875rem;
-}
+.contact address strong { font-size: 1.0625rem; }
+.contact-role, .contact-location { color: var(--sage); font-size: .875rem; }
 .contact-email {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  margin-block: var(--space-3) var(--space-1);
-  padding: var(--space-1) var(--space-4);
-  border-radius: .4rem;
-  background: var(--pine);
-  color: var(--paper);
+  margin-block: var(--space-4) var(--space-2);
+  padding: var(--space-1) var(--space-6);
+  border-radius: var(--r-md);
+  background: var(--sand);
+  color: var(--pine);
   font-weight: 700;
   text-decoration: none;
 }
-.contact-email:hover { text-decoration: underline; }
-.contact-email:focus-visible { outline-color: var(--pine); }
+.contact-email:hover { background: var(--sand-soft); }
+.contact :focus-visible { outline-color: var(--sand); }
 .contact-list { display: grid; gap: 0; margin: var(--space-2) 0 0; }
-.contact-list dt { margin-top: var(--space-2); color: var(--muted); font-size: .75rem; }
+.contact-list dt { margin-top: var(--space-3); color: var(--sage); font-size: .75rem; }
 .contact-list dd { margin: 0; overflow-wrap: anywhere; }
 .contact-list a {
   display: inline-flex;
   align-items: center;
   min-height: 1.75rem;
-  color: var(--pine);
+  color: var(--paper);
 }
 .contact-location {
-  grid-column: 1 / -1;
+  grid-column: 1;
+  align-self: end;
   display: grid;
   gap: var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 1px solid #fbf9f233;
 }
 
 @media (max-width: 43rem) {
@@ -739,7 +747,8 @@ button.variety-photo:hover img { opacity: .88; }
     column-gap: var(--space-3);
   }
   .offer:has(.offer-kind) .offer-volume { grid-column: 1 / span 2; }
-  .contact { grid-template-columns: minmax(0, 1fr); }
+  .contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .contact address, .contact-location { grid-row: auto; grid-column: auto; }
 }
 
 /* Режим согласования: <html class="review">. Перед публикацией убрать класс. */
