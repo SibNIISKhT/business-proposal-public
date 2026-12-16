@@ -10,7 +10,7 @@
   --sand: #f0d59f;
   --sand-soft: #f6e7c8;
   --rust: #8a4b12;
-  --role-buyer: #d3e1cd;
+  --role-buyer: var(--sand);
   --role-both: #8fae98;
   --marker: #ffe45c;
   --marker-soft: #fff6c4;
@@ -446,22 +446,24 @@ button.variety-photo:hover img { opacity: .88; }
   background: linear-gradient(90deg, var(--pine) calc(var(--score) * 100%), var(--rule) 0);
 }
 
-.deal { margin-block: 0 var(--space-8); }
-.deal-lead { max-width: 60ch; margin-top: var(--space-3); color: var(--muted); }
+.deal { margin-block: var(--space-16) var(--space-12); }
+.deal-lead, .deal-alert, .timeline-total { max-width: 46rem; }
+.deal-lead { margin-top: var(--space-3); color: var(--muted); }
 .deal-alert {
-  max-width: 60rem;
   margin-top: var(--space-4);
   padding: var(--space-3) var(--space-4);
   border-left: 4px solid var(--ochre);
-  border-radius: 0 .4rem .4rem 0;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
   background: var(--sand-soft);
 }
+
+/* Шаги: на десктопе в ряд, строки шагов выровнены через subgrid */
 .deal-steps {
   --dot: 2.25rem;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: var(--space-6) 0 0;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-8) 0 0;
   padding: 0;
   list-style: none;
   counter-reset: deal-step;
@@ -469,8 +471,9 @@ button.variety-photo:hover img { opacity: .88; }
 .deal-step {
   position: relative;
   display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
   align-content: start;
-  gap: var(--space-1);
   counter-increment: deal-step;
   font-size: .875rem;
 }
@@ -480,7 +483,7 @@ button.variety-photo:hover img { opacity: .88; }
   place-items: center;
   width: var(--dot);
   height: var(--dot);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
   border-radius: 50%;
   background: var(--pine);
   color: var(--paper);
@@ -503,34 +506,41 @@ button.variety-photo:hover img { opacity: .88; }
   border-left: .45rem solid var(--rule);
   border-right: 0;
 }
-.deal-step h3 { font-size: 1rem; line-height: 1.25; }
+.deal-step h3 { align-self: start; font-size: 1rem; line-height: 1.25; }
 .deal-step p { color: var(--muted); }
-.deal-step .deal-time { margin-top: var(--space-1); color: var(--ink); font-weight: 600; }
+.deal-step .deal-time {
+  align-self: start;
+  margin-top: var(--space-1);
+  padding-inline-start: var(--space-2);
+  border-inline-start: 2px solid var(--ochre);
+  color: var(--ink);
+  font-size: .8125rem;
+}
 .deal-actor {
   justify-self: start;
+  align-self: start;
   padding: 0 var(--space-2);
   border-radius: 1rem;
-  background: var(--sage);
+  background: var(--role);
   color: var(--pine);
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .06em;
 }
-.deal-actor-buyer { background: var(--role-buyer); color: var(--pine); }
-.deal-actor-both { background: var(--role-both); color: var(--ink); }
-.deal-actor-seller { background: var(--pine); color: var(--paper); }
-.deal-days {
+.deal-actor-seller { color: var(--paper); }
+.deal-actor-both { color: var(--ink); }
+.deal-step .deal-days {
   justify-self: start;
+  align-self: start;
   display: inline-flex;
   align-items: center;
   gap: .3rem;
-  margin-block: .1rem .15rem;
   padding: .05rem .45rem;
   border: 1px solid var(--ochre);
-  border-radius: .3rem;
-  color: var(--ink) !important;
-  font-size: .8rem;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-size: .8125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -544,12 +554,17 @@ button.variety-photo:hover img { opacity: .88; }
               linear-gradient(var(--ochre), var(--ochre)) 70% 50% / 30% 1.5px no-repeat;
 }
 
-.deal-timeline { margin-top: var(--space-6); }
-.deal-timeline figcaption { font-weight: 700; }
+/* Роли: «Вы» — тёплый песок, «Вместе» — шалфей, «Институт» — хвоя */
+:is(.deal-actor-buyer, .timeline-buyer) { --role: var(--role-buyer); }
+:is(.deal-actor-both, .timeline-both) { --role: var(--role-both); }
+:is(.deal-actor-seller, .timeline-seller) { --role: var(--pine); }
+
+.deal-timeline { margin-top: var(--space-10); }
+.deal-timeline figcaption, .prep-intro h3 { font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.15 var(--display); }
 .timeline-bar {
   display: flex;
   gap: 2px;
-  margin: var(--space-3) 0 0;
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -561,17 +576,10 @@ button.variety-photo:hover img { opacity: .88; }
   font-size: .75rem;
   font-variant-numeric: tabular-nums;
 }
-.timeline-bar li::before {
-  content: "";
-  height: .9rem;
-  border-radius: .2rem;
-  background: var(--sage);
-}
+.timeline-bar li::before, .timeline-legend li::before { content: ""; background: var(--role, var(--sage)); }
+.timeline-bar li::before { height: .9rem; border-radius: .2rem; }
 .timeline-bar li:first-child::before { border-radius: .45rem .2rem .2rem .45rem; }
 .timeline-bar li:last-child::before { border-radius: .2rem .45rem .45rem .2rem; }
-.timeline-buyer::before { background: var(--role-buyer) !important; }
-.timeline-seller::before { background: var(--pine) !important; }
-.timeline-both::before { background: var(--role-both) !important; }
 .timeline-step {
   display: inline-grid;
   place-items: center;
@@ -580,7 +588,7 @@ button.variety-photo:hover img { opacity: .88; }
   border-radius: 50%;
   background: var(--pine);
   color: var(--paper);
-  font-size: .68rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 .timeline-days { color: var(--muted); white-space: nowrap; }
@@ -595,51 +603,39 @@ button.variety-photo:hover img { opacity: .88; }
   font-size: .75rem;
 }
 .timeline-legend li { display: flex; align-items: center; gap: .35rem; }
-.timeline-legend li::before { content: ""; width: .9rem; height: .55rem; border-radius: .15rem; }
-.timeline-total { max-width: 60rem; margin-top: var(--space-3); font-size: .875rem; }
+.timeline-legend li::before { width: .9rem; height: .55rem; border-radius: .15rem; }
+.timeline-total { margin-top: var(--space-3); font-size: .875rem; }
 
 .deal-prep {
-  margin-top: var(--space-8);
+  margin-top: var(--space-10);
   padding: clamp(var(--space-4), 3vw, var(--space-6));
-  border-radius: .7rem;
+  border-radius: var(--r-lg);
   background: var(--sage);
 }
 .prep-intro { display: grid; gap: var(--space-1); max-width: 46rem; }
-.prep-intro h3 { font: 400 clamp(1.2rem, 2vw, 1.5rem)/1.15 var(--display); }
-.prep-intro p { color: var(--muted); font-size: .9rem; }
+.prep-intro p { color: var(--muted); font-size: .875rem; }
 .prep-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: var(--space-4);
   margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
-  counter-reset: prep;
 }
 .prep-card {
-  position: relative;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: var(--space-2);
   padding: var(--space-4);
-  border-radius: .55rem;
-  background: var(--paper);
-  box-shadow: 0 1px 2px #202b2514, 0 .4rem 1rem -.6rem #202b2533;
-  counter-increment: prep;
-}
-.prep-card::after {
-  content: counter(prep);
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  color: var(--rule);
-  font: 400 2rem/1 var(--display);
+  border: 1px solid var(--card-line);
+  border-radius: var(--r-md);
+  background: var(--card);
 }
 .prep-icon {
   width: 2.6rem;
   height: 2.6rem;
   padding: .5rem;
-  border-radius: .5rem;
+  border-radius: var(--r-md);
   background: var(--pine);
   color: var(--paper);
 }
@@ -655,11 +651,16 @@ button.variety-photo:hover img { opacity: .88; }
   font-size: .75rem;
   font-weight: 700;
 }
-.deal-note { margin-top: var(--space-3); color: var(--muted); font-size: .8rem; }
 
 @media (max-width: 64rem) {
   .deal-steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .deal-step { padding-inline-start: calc(var(--dot) + var(--space-4)); min-height: var(--dot); }
+  .deal-step {
+    grid-row: auto;
+    grid-template-rows: none;
+    gap: var(--space-1);
+    padding-inline-start: calc(var(--dot) + var(--space-4));
+    min-height: var(--dot);
+  }
   .deal-step::before { position: absolute; top: 0; left: 0; margin: 0; }
   .deal-step:not(:last-child)::after {
     top: calc(var(--dot) + var(--space-1));
