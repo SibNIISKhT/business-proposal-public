@@ -254,6 +254,8 @@
       row.querySelector(".cart-item-sum").textContent = formatRub(lot.price * kg);
     }
     const empty = cart.size === 0;
+    // Пока заявка пустая, форму не показываем: отправлять нечего.
+    panel.classList.toggle("is-empty", empty);
     panel.querySelector(".cart-empty").hidden = !empty;
     panel.querySelector(".cart-summary").hidden = empty;
     panel.querySelector(".cart-total").textContent = formatRub(totalRub());
